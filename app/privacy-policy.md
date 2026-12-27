@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 23 September 2026
+**Last updated:** 27 December 2026
 
 **Who is responsible:** **Unravel AS** · Moss, Norway · Org.nr. **934 054 423**  
 **Contact:** renity@unravelcommerce.com
@@ -19,7 +19,7 @@ We follow the **GDPR** and **Norwegian privacy law** (personopplysningsloven). I
 |--------|---------|
 | **What we collect** | Account and profile, recipes and other content you add, household and sharing data, subscription/usage info, push token if you enable notifications, URLs you give us for import, and short voice clips if you use voice features (processed and discarded, never stored). |
 | **Why** | To run the App, subscriptions, service emails, optional push notifications, and security. |
-| **Legal bases** | Contract, legitimate interests (e.g. security), consent where needed (e.g. notifications). |
+| **Legal bases** | Contract, legitimate interests (e.g. security), consent where needed (e.g. AI features, notifications). |
 | **Sharing** | We use providers for hosting, AI, email, subscriptions, and app stores. We do not sell your data. |
 | **Outside Norway** | Data may be processed in other countries with safeguards where required. |
 | **Your rights** | Access, correction, deletion, restriction, objection, portability, complain to a regulator—see below. |
@@ -71,7 +71,14 @@ We use **contract**, **legitimate interests** (especially security), and **conse
 
 ## AI (import, cook mode and voice)
 
-Recipe text may be sent to **Google** (e.g. **Gemini**) to structure imports or cook steps, and voice audio may be sent the same way to understand your spoken request (see **Voice features and microphone use** below). Results can be wrong—incomplete or inaccurate. This is **not** medical or dietary advice. You’re responsible for safety and allergies.
+Some features use AI services from other companies. The App asks for your **permission** before it sends them anything:
+
+- **Anthropic** (**Claude**) — recipe text, web pages and photos you import, and the recipes and list items used to make cook mode steps and shopping lists.
+- **Google** (**Gemini**) — voice audio, and the recipe or shopping list you are changing by voice (see **Voice features and microphone use** below).
+
+You can say no and still add recipes and lists by hand. You can change your answer at any time in the App under **Settings → AI Features**.
+
+Results can be wrong—incomplete or inaccurate. This is **not** medical or dietary advice. You’re responsible for safety and allergies. If you report AI content in the App, we receive a copy of that content so we can look into it.
 
 We don’t use this to make automated decisions about you in a legal sense (GDPR Article 22).
 
@@ -95,7 +102,7 @@ Some parts of the App let you speak instead of type — for example, telling you
 
 ## Who we share with
 
-We use suppliers including, for example: **Supabase** (backend/storage), **Google** (Gemini — recipe imports, cook mode, voice), **Loops** (service email), **RevenueCat**, and **Apple** / **Google** (payments and push). They process data on our behalf.
+We use suppliers including, for example: **Supabase** (backend/storage), **Google** (Gemini — voice features), **Anthropic** (Claude — recipe imports, cook mode, shopping lists), **Apify** (fetches some of the web pages you import recipes from), **Loops** (service email), **RevenueCat**, and **Apple** / **Google** (payments and push). They process data on our behalf.
 
 We may also disclose information if the law requires it, or to protect rights and safety.
 
@@ -122,7 +129,7 @@ You may have the right to **access**, **correct**, **delete**, **restrict**, **o
 **In Norway:** [Datatilsynet](https://www.datatilsynet.no/) (Norwegian Data Protection Authority).  
 **In the EU/EEA:** usually the authority where you live.
 
-**Contact us:** **renity@unravelcommerce.com**, or a contact form on **renityapp.com** when we offer one—either way we’ll handle privacy requests within the time the law allows. You can also use **Delete account** in the App where available. If you’re the only admin of a household with other members, the App may ask you to fix that first.
+**Contact us:** **renity@unravelcommerce.com**, or a contact form on **renityapp.com** when we offer one—either way we’ll handle privacy requests within the time the law allows. You can also use **Delete account** in the App, or ask us to delete it without the App at **renityapp.com/delete-account**. If you’re the only admin of a household with other members, the App may ask you to fix that first.
 
 ---
 

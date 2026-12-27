@@ -5,6 +5,7 @@ const FOOTER_LINKS = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
   { label: "Contact", href: "/contact" },
+  { label: "Delete Account", href: "/delete-account" },
 ] as const;
 
 export default function Footer() {

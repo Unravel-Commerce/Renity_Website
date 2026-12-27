@@ -73,7 +73,7 @@ const sections = [
             </td>
             <td>
               Contract, legitimate interests (e.g. security), consent where
-              needed (e.g. notifications).
+              needed (e.g. AI features, notifications).
             </td>
           </tr>
           <tr>
@@ -199,13 +199,31 @@ const sections = [
     content: (
       <>
         <p>
-          Recipe text may be sent to <strong>Google</strong> (e.g.{" "}
-          <strong>Gemini</strong>) to structure imports or cook steps, and voice
-          audio may be sent the same way to understand your spoken request (see{" "}
-          <strong>Voice features &amp; microphone</strong> below). Results can
-          be wrong — incomplete or inaccurate. This is <strong>not</strong>{" "}
-          medical or dietary advice. You&rsquo;re responsible for safety and
-          allergies.
+          Some features use AI services from other companies. The App asks for
+          your <strong>permission</strong> before it sends them anything:
+        </p>
+        <ul>
+          <li>
+            <strong>Anthropic</strong> (<strong>Claude</strong>) — recipe text,
+            web pages and photos you import, and the recipes and list items used
+            to make cook mode steps and shopping lists.
+          </li>
+          <li>
+            <strong>Google</strong> (<strong>Gemini</strong>) — voice audio, and
+            the recipe or shopping list you are changing by voice (see{" "}
+            <strong>Voice features &amp; microphone</strong> below).
+          </li>
+        </ul>
+        <p>
+          You can say no and still add recipes and lists by hand. You can change
+          your answer at any time in the App under{" "}
+          <strong>Settings &rarr; AI Features</strong>.
+        </p>
+        <p>
+          Results can be wrong — incomplete or inaccurate. This is{" "}
+          <strong>not</strong> medical or dietary advice. You&rsquo;re
+          responsible for safety and allergies. If you report AI content in the
+          App, we receive a copy of that content so we can look into it.
         </p>
         <p>
           We don&rsquo;t use this to make automated decisions about you in a
@@ -272,7 +290,9 @@ const sections = [
         </p>
         <ul>
           <li><strong>Supabase</strong> — backend and storage</li>
-          <li><strong>Google</strong> — Gemini AI (recipe imports, cook mode, voice)</li>
+          <li><strong>Google</strong> — Gemini AI (voice features)</li>
+          <li><strong>Anthropic</strong> — Claude AI (recipe imports, cook mode, shopping lists)</li>
+          <li><strong>Apify</strong> — fetches some of the web pages you import recipes from</li>
           <li><strong>Loops</strong> — service email</li>
           <li><strong>RevenueCat</strong> — subscription management</li>
           <li><strong>Apple / Google</strong> — payments and push notifications</li>
@@ -345,7 +365,8 @@ const sections = [
           or via the{" "}
           <a href="/contact">contact form</a>. We&rsquo;ll handle
           privacy requests within the time the law allows. You can also use{" "}
-          <strong>Delete account</strong> in the App where available.
+          <strong>Delete account</strong> in the App, or{" "}
+          <a href="/delete-account">ask us to delete it</a> without the App.
         </p>
       </>
     ),
@@ -448,7 +469,7 @@ export default function PrivacyPage() {
       <div className="flex-1 bg-renity-bg-light">
         <LegalPageLayout
           title="Privacy Policy"
-          lastUpdated="23 September 2026"
+          lastUpdated="27 December 2026"
           intro={
             <>
               Provided by <strong>Unravel AS</strong>. This policy describes how

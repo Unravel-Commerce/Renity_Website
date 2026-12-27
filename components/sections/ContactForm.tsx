@@ -18,7 +18,15 @@ interface ImagePreview {
 const initialState = { success: false, message: "" };
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
-export default function ContactForm() {
+interface ContactFormProps {
+  defaultSubject?: string;
+  defaultMessage?: string;
+}
+
+export default function ContactForm({
+  defaultSubject,
+  defaultMessage,
+}: ContactFormProps) {
   const [state, formAction, isPending] = useActionState(
     sendContactEmail,
     initialState
@@ -139,6 +147,7 @@ export default function ContactForm() {
             name="subject"
             type="text"
             required
+            defaultValue={defaultSubject}
             placeholder="What is this about?"
             className={inputClasses}
           />
@@ -158,6 +167,7 @@ export default function ContactForm() {
             rows={6}
             minLength={10}
             maxLength={5000}
+            defaultValue={defaultMessage}
             placeholder="Tell us what's on your mind..."
             className={`${inputClasses} resize-y`}
           />

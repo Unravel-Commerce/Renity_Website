@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/seo";
 import SectionWrapper from "../../components/ui/SectionWrapper";
 import ContactForm from "../../components/sections/ContactForm";
 import DownloadCTA from "../../components/sections/DownloadCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Have a question or feedback about Renity, the household meal-planning app? Get in touch with our team at Unravel AS.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

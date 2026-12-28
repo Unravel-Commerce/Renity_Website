@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { SITE_NAME, SITE_DESCRIPTION, BRAND } from "../lib/seo";
+import { SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, BRAND } from "../lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Renity — Meal Planning for Households",
+    name: SITE_TITLE,
     short_name: SITE_NAME,
     description: SITE_DESCRIPTION,
     start_url: "/",

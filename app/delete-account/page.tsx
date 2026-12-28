@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/seo";
 import SectionWrapper from "../../components/ui/SectionWrapper";
 import ContactForm from "../../components/sections/ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Delete your account",
   description:
     "How to delete your Renity account and data, in the app or by asking Unravel AS.",
-  alternates: { canonical: "/delete-account" },
-};
+  path: "/delete-account",
+});
 
 export default function DeleteAccountPage() {
   return (

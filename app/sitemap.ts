@@ -1,38 +1,25 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "../lib/seo";
+import { FEATURE_PAGES, featurePath } from "../lib/features";
+import { absoluteUrl } from "../lib/seo";
+
+// Real dates of the last content change. Update them when a page changes:
+// search engines ignore lastmod once it stops matching reality.
+const PAGES = [
+  { path: "/", updated: "2026-12-28" },
+  { path: "/contact", updated: "2026-05-30" },
+  { path: "/delete-account", updated: "2026-12-27" },
+  { path: "/privacy", updated: "2026-12-27" },
+  { path: "/terms", updated: "2026-09-23" },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    {
-      url: `${SITE_URL}/`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/contact`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/privacy`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/delete-account`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/terms`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-  ];
+  const features = FEATURE_PAGES.map(({ slug, updated }) => ({
+    path: featurePath(slug),
+    updated,
+  }));
+
+  return [...PAGES, ...features].map(({ path, updated }) => ({
+    url: absoluteUrl(path),
+    lastModified: updated,
+  }));
 }

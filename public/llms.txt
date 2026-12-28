@@ -1,23 +1,31 @@
 # Renity
 
-> Renity is a meal-planning app built for households. Save and organize recipes, plan the week's meals together, cook with AI-assisted step-by-step guidance, and generate shopping lists — all shared in real time with the people you live with.
+> Renity is a shared meal planner and recipe app for households. Save recipes from links, photos or voice, plan the week's meals together, cook with step-by-step guidance, and turn the plan into one shared shopping list.
 
-Renity is published by Unravel AS (Moss, Norway). It is coming soon to the Apple App Store and Google Play.
+Renity is published by Unravel AS (Moss, Norway). It is coming soon to the Apple App Store and Google Play for iPhone and Android. The app is available in English, Norwegian, Swedish, German, French and Croatian.
 
-## Key features
+## Pricing
 
-- Shared recipe cookbook: create, organize, and import recipes from URLs; share with household members.
-- Weekly meal planning: plan together, assign who's cooking, with real-time sync.
-- AI cook mode: step-by-step guidance, timers, scaled servings, and multi-recipe cooking.
-- Smart shopping lists: generated automatically from the meal plan, categorized by aisle.
-- Household sync: roles (admin, editor, viewer), invites, and push notifications.
+New users get a 30-day free trial with no payment details needed. After the trial, Renity requires a subscription, billed monthly or yearly.
+
+- Personal: 50 recipes, 15 imports a month, up to 2 household members.
+- Family: unlimited recipes, 100 imports a month, up to 5 household members.
+
+## Features
+
+- [Shared meal planner](https://renityapp.com/features/shared-meal-planner): one weekly plan for the household, with an assigned cook and real-time sync.
+- [Recipe organizer](https://renityapp.com/features/recipe-organizer): import recipes from a web link or a photo of a cookbook page, dictate them, or type them in.
+- [Shared shopping list](https://renityapp.com/features/shared-shopping-list): made from a day or week of planned meals, with ingredients combined and sorted by category.
+- [Cook mode](https://renityapp.com/features/cook-mode): step-by-step guides with timers, scaled servings, and several recipes at once.
+- [Voice recipes and lists](https://renityapp.com/features/voice): add groceries, dictate or edit recipes, and get dinner ideas from what you have at home.
 
 ## Pages
 
-- Home: https://renityapp.com/
-- Contact: https://renityapp.com/contact
-- Privacy Policy: https://renityapp.com/privacy
-- Terms of Service: https://renityapp.com/terms
+- [Home](https://renityapp.com/): overview and frequently asked questions
+- [Contact](https://renityapp.com/contact): questions and feedback
+- [Privacy Policy](https://renityapp.com/privacy): how personal data is handled
+- [Terms of Service](https://renityapp.com/terms): terms for using the app
+- [Delete account](https://renityapp.com/delete-account): how to delete an account and its data
 
 ## Contact
 

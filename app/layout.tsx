@@ -34,10 +34,10 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: [
-    "meal planning app",
-    "household meal planner",
-    "shared recipes",
-    "family meal planning",
+    "shared meal planner",
+    "family meal planner app",
+    "meal planning app for couples",
+    "shared shopping list",
     "weekly meal planner",
     "shopping list app",
     "recipe organizer",
@@ -47,23 +47,6 @@ export const metadata: Metadata = {
   authors: [{ name: ORG.name }],
   creator: ORG.name,
   publisher: ORG.name,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    type: "website",
-    locale: "en_US",
-    url: SITE_URL,
-    siteName: SITE_NAME,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description:
-      "Plan meals together, cook with guided steps, and shop from one shared place.",
-  },
 };
 
 export const viewport: Viewport = {
@@ -86,8 +69,6 @@ export default function RootLayout({
         <Script id="plausible-init" strategy="afterInteractive">
           {`window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`}
         </Script>
-        {/* VariantAI */}
-        <script src="https://variantai.vercel.app/api/snippet/875d2bb4-dabd-4aba-b9f0-2cb9ef33632b" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}

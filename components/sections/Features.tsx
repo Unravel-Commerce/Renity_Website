@@ -57,6 +57,7 @@ const FEATURES = [
   {
     icon: <BookIcon />,
     title: "Your Personal Cookbook",
+    href: "/features/recipe-organizer",
     description:
       "Create and organize recipes with images, ingredients, and steps. Import from URLs, share with household members, and build your collection together.",
     imageSrc: "/assets/feature_cookbook.png",
@@ -65,6 +66,7 @@ const FEATURES = [
   {
     icon: <CalendarIcon />,
     title: "Plan Together",
+    href: "/features/shared-meal-planner",
     description:
       "Weekly planner with a today view, assign who\u2019s cooking, quick-add from recipes, and keep everyone in sync in real time.",
     imageSrc: "/assets/feature_plan.png",
@@ -73,6 +75,7 @@ const FEATURES = [
   {
     icon: <TimerIcon />,
     title: "Step-by-Step Cook Mode",
+    href: "/features/cook-mode",
     description:
       "AI-powered cooking guides with timers, scaled servings, and multi-recipe mode. Save your progress and pick up where you left off.",
     imageSrc: "/assets/feature_cook.png",
@@ -81,6 +84,7 @@ const FEATURES = [
   {
     icon: <CartIcon />,
     title: "Shop Smarter",
+    href: "/features/shared-shopping-list",
     description:
       "Generate shopping lists from your meal plan instantly. Combine items, convert measurements, categorize by aisle, and assign lists to household members.",
     imageSrc: "/assets/feature_shop.png",
@@ -89,6 +93,7 @@ const FEATURES = [
   {
     icon: <UsersIcon />,
     title: "Stay in Sync",
+    href: "/features/shared-meal-planner",
     description:
       "Roles for every member, real-time updates, and push notifications for assignments and shares. Your whole household, one app.",
     imageSrc: "/assets/feature_sync.png",
@@ -97,6 +102,7 @@ const FEATURES = [
   {
     icon: <MicIcon />,
     title: "Just Say It",
+    href: "/features/voice",
     description:
       "Add and edit recipes, drop items on your shopping list, or ask what to cook with what’s in your fridge — all by talking to the app. Renity does the rest.",
     imageSrc: "/assets/feature_voice.jpg",

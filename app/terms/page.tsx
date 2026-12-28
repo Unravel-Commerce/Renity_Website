@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/seo";
 import LegalPageLayout from "../../components/ui/LegalPageLayout";
 import DownloadCTA from "../../components/sections/DownloadCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
   description:
     "Terms governing use of the Renity App, provided by Unravel AS.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 const sections = [
   {

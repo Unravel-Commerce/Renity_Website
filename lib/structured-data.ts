@@ -53,17 +53,29 @@ export function softwareApplicationSchema(): Record<string, unknown> {
     operatingSystem: "iOS, Android",
     publisher: { "@id": ORG_ID },
     featureList: [
-      "Shared recipe cookbook",
-      "Weekly meal planning",
+      "Shared recipe collection",
+      "Recipe import from web links and photos",
+      "Shared weekly meal planner",
       "AI-assisted step-by-step cook mode",
-      "Automatic shopping lists",
+      "Shopping lists made from the meal plan",
+      "Voice control for recipes and shopping lists",
       "Real-time household sync",
     ],
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+  };
+}
+
+export function breadcrumbSchema(
+  items: readonly { name: string; path: string }[]
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
   };
 }
 

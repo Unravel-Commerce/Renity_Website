@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { SITE_NAME, SITE_TAGLINE, BRAND } from "../../lib/seo";
+import { SITE_NAME, SITE_TITLE, SITE_TAGLINE, BRAND } from "../../lib/seo";
 
-export const OG_ALT = "Renity — Meal Planning for Households";
+export const OG_ALT = SITE_TITLE;
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 

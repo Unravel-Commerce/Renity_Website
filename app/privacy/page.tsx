@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/seo";
 import LegalPageLayout from "../../components/ui/LegalPageLayout";
 import DownloadCTA from "../../components/sections/DownloadCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How Renity handles your personal data. GDPR-compliant privacy policy by Unravel AS.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const sections = [
   {

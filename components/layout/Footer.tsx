@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FEATURE_PAGES, featurePath } from "../../lib/features";
 
 const FOOTER_LINKS = [
   { label: "Privacy Policy", href: "/privacy" },
@@ -37,6 +38,21 @@ export default function Footer() {
             ))}
           </nav>
         </div>
+
+        <nav
+          aria-label="Features"
+          className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 sm:justify-end"
+        >
+          {FEATURE_PAGES.map(({ slug, name }) => (
+            <Link
+              key={slug}
+              href={featurePath(slug)}
+              className="text-sm text-renity-primary/70 transition-colors hover:text-renity-primary"
+            >
+              {name}
+            </Link>
+          ))}
+        </nav>
 
         <div className="mt-8 flex flex-col items-center gap-2 border-t border-renity-primary/20 pt-6 text-xs text-renity-primary/50 sm:flex-row sm:justify-between">
           <p>&copy; {year} Renity. All rights reserved.</p>

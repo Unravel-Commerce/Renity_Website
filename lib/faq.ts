@@ -19,7 +19,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "How much does Renity cost?",
     answer:
-      "Renity is free to download and includes a free tier. Optional paid plans for individuals and families unlock higher limits, with billing handled securely through the App Store or Google Play.",
+      "Every new user gets a 30-day free trial, with no payment details needed. After that, Renity requires a subscription: Personal for up to 2 people, or Family for up to 5 people and unlimited recipes. Plans are billed monthly or yearly through the App Store or Google Play.",
   },
   {
     question: "How does shared meal planning work?",

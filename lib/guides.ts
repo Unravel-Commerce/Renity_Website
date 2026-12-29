@@ -37,7 +37,7 @@ export const GUIDES: readonly Guide[] = [
       "One of you has an iPhone and the other has Android? Here's how to share one grocery list with Google Keep, why Apple Reminders is harder, and what to do in the store.",
     heading: "How to share a grocery list between iPhone and Android",
     answer:
-      "Use an app that exists on both phones. For a plain list, Google Keep is enough: make a list, add the other person as a collaborator, and you both edit the same note. If you'd rather have the list made from the dinners you plan, that's what we're building with Renity, coming soon to both phones.",
+      "Use an app that exists on both phones. For a plain list, Google Keep is enough: make a list, add the other person as a collaborator, and you both edit the same note. If you'd rather have the list made from the dinners you plan, that's what Renity is for. You can join the waitlist for iPhone and Android.",
     sections: [
       {
         heading: "Share a list with Google Keep",
@@ -52,7 +52,7 @@ export const GUIDES: readonly Guide[] = [
       },
       {
         heading: "The alternative: a list that comes from your dinners",
-        body: "A notes app shares the list, but you still have to work out what goes on it. That's why we're building Renity, a meal planner for the whole household with the shopping list built in. It's coming soon to iPhone and Android.",
+        body: "A notes app shares the list, but you still have to work out what goes on it. Renity is a meal planner for the whole household with the shopping list built in, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
         points: [
           "Plan the week's dinners, and Renity makes the list from the recipes",
           "Ingredients that appear in several recipes are added together",

@@ -94,11 +94,10 @@ export const ARTICLES: readonly Article[] = [
       },
       {
         heading: "Write down the dinners you already like",
-        body: "It's hard to remember what you like when you're hungry. Make the list once, on a calm day, and choose from it when you're not:",
+        body: "It's hard to remember what you like when you're hungry. So make a list on paper on a calm day, and hang it on the fridge:",
         steps: [
           "Each person writes down three dinners they'd happily eat again",
-          "Put them in one list, sorted by time: under 30 minutes, about an hour, and longer",
-          "Mark the ones you can make without going shopping",
+          "Put a star next to the quick ones",
           "When someone gets tired of a dinner, they suggest the one that replaces it",
         ],
       },

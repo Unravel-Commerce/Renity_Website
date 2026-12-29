@@ -25,8 +25,8 @@ export default function Home() {
       <JsonLd data={[softwareApplicationSchema(), faqSchema(FAQ_ITEMS)]} />
       <Hero />
       <Features />
-      <FAQ />
       <Journal />
+      <FAQ />
       <DownloadCTA />
     </>
   );

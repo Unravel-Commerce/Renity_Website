@@ -5,7 +5,7 @@ import { FAQ_ITEMS } from "../../lib/faq";
 
 export default function FAQ() {
   return (
-    <SectionWrapper id="faq" background="white">
+    <SectionWrapper id="faq" background="light">
       <div className="grid gap-8 px-4 sm:px-0 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-12 xl:gap-16">
         {/* Intro — sticks alongside the list on large screens */}
         <div className="lg:sticky lg:top-28 lg:self-start">

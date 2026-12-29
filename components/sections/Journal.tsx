@@ -5,7 +5,7 @@ import { latestArticles } from "../../lib/journal";
 
 export default function Journal() {
   return (
-    <SectionWrapper id="journal" background="light">
+    <SectionWrapper id="journal" background="white">
       <div className="grid gap-8 px-4 sm:px-0 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-12 xl:gap-16">
         <div>
           <span className="inline-flex items-center rounded-full bg-renity-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-renity-primary">

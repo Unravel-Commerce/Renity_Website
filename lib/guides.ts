@@ -74,7 +74,7 @@ export const GUIDES: readonly Guide[] = [
           src: "/assets/guides/shared-list.jpg",
           alt: "A shopping list in Renity, sorted by category, with two items checked off",
           width: 886,
-          height: 1575,
+          height: 1580,
         },
       },
     ],

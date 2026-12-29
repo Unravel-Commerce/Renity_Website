@@ -115,20 +115,18 @@ export const ARTICLES: readonly Article[] = [
         heading: "Plan around what you already have",
         body: "The average American family of four spends almost $3,000 a year on food that never gets eaten, according to the US Environmental Protection Agency. That's the easiest part of the bill to lower, because nobody will miss it. So before you hunt for cheaper food, use up what you've bought:",
         steps: [
-          "Look in the fridge, freezer and pantry, and note what needs to be eaten first",
+          "Look in the fridge, freezer and pantry for what needs to be eaten first",
           "Count how many dinners you'll really eat at home this week",
           "Choose dinners that use up what you found, then dinners that share ingredients",
-          "Check what's on sale at your store, and swap a dinner if something fits",
-          "Next to each item, write how many dinners it's for, so you don't buy too much",
         ],
       },
       {
         heading: "Let the plan write the list",
-        body: "The tedious part is going through several recipes to work out how much of everything you need. Renity puts it together in one list for you. It's a meal planner for the whole household with the shopping list built in, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
+        body: "The tedious part is working out how much to buy when several recipes use the same things. Renity is a meal planner that does it for you:",
         points: [
-          "Plan the week's dinners, and get one shopping list that shows how much of each ingredient to buy",
-          "Say what you have at home, and Renity suggests a few recipes",
-          "Everyone in the household sees the same list, so it's easier to avoid buying things twice",
+          "Say what you have in the fridge, and get dinners you can make with it",
+          "Plan the week, and get one list that shows how much of each ingredient to buy",
+          "Share the list, so it's easier to avoid buying things twice",
         ],
         aboutRenity: "list",
       },
@@ -138,7 +136,7 @@ export const ARTICLES: readonly Article[] = [
           src: "/assets/journal/roast-chicken-vegetables.jpg",
           alt: "Roast chicken with vegetables in an oven dish",
         },
-        body: "This is what a week can look like when dinners share ingredients. The chicken, the cabbage, the carrots and the potatoes each turn up twice. Swap in what your family likes:",
+        body: "When dinners share ingredients, less is left to go bad. A week can look like this:",
         labeled: [
           { label: "Monday", text: "Roast chicken with carrots and potatoes" },
           { label: "Tuesday", text: "Tacos with the rest of the chicken and half the cabbage" },
@@ -156,25 +154,15 @@ export const ARTICLES: readonly Article[] = [
         body: "None of these mean eating worse:",
         points: [
           "Make a dinner or two with beans, lentils or eggs, which often cost less than meat",
-          "Use frozen vegetables when fresh ones would go bad before you get to them",
-          "Buy whole vegetables instead of pre-cut when you have time to chop",
           "Compare the price per pound or ounce, not per package",
           "Skip two-for-one deals unless you'll eat both",
         ],
-      },
-      {
-        heading: "Give leftovers a day of their own",
-        body: "Leftovers get thrown away when nobody has planned to eat them. Put them in the week like any other dinner. The US Department of Agriculture says cooked leftovers keep for three to four days in the fridge. If you won't get to them in time, freeze them.",
       },
     ],
     sources: [
       {
         label: "EPA: Preventing Wasted Food at Home",
         href: "https://www.epa.gov/recycle/preventing-wasted-food-home",
-      },
-      {
-        label: "USDA: Leftovers and Food Safety",
-        href: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety",
       },
     ],
     feature: "shared-shopping-list",
@@ -201,20 +189,17 @@ export const ARTICLES: readonly Article[] = [
         body: "Sit down together once a week, before anyone goes shopping, so the plan isn't one person's job:",
         steps: [
           "Find the tight evenings first: practice, homework, late meetings",
-          "Plan those dinners before the others. They need something quick, or something that's already cooked",
           "Cook double on a calm evening, and save half for a tight one",
           "Agree on who cooks when. Whoever gets home first is often the easiest choice",
-          "Leave one evening open, because something always changes",
         ],
       },
       {
         heading: "Keep the plan where everyone can see it",
-        body: "A plan on the fridge door works well, until you're at the store or still at work. Renity is a meal planner that the whole household shares, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
+        body: "A plan on the fridge door works well, until you're at the store or still at work. Renity is a meal planner that the whole household shares:",
         points: [
           "Everyone sees the same week and can change it",
           "Choose who's cooking, and they get a notification",
-          "The shopping list is made from the dinners in the plan",
-          "Cook mode shows one step at a time, so it's easier for someone else to take over",
+          "Get the shopping list made from the plan",
         ],
         aboutRenity: "plan",
       },
@@ -234,20 +219,11 @@ export const ARTICLES: readonly Article[] = [
         ],
       },
       {
-        heading: "Let the kids take part",
+        heading: "When the plan falls apart",
         photo: {
           src: "/assets/journal/cooking-with-child.jpg",
           alt: "Adult and child preparing vegetables together at a kitchen counter",
         },
-        body: "Small jobs agreed in advance are easier than asking for help at the last minute:",
-        points: [
-          "Let each child choose one dinner, from two or three you're happy to make",
-          "Give younger kids the same job every time, such as washing the vegetables",
-          "Give a teenager one fixed evening, and let them decide what to make",
-        ],
-      },
-      {
-        heading: "When the plan falls apart",
         body: "Some weeks it will, and that's fine. Keep two dinners at home that need no shopping, such as pasta with a jar of sauce, or eggs on toast. Then move the dinner you skipped to another evening. If you've already cooked it, the US Department of Agriculture says it keeps for three to four days in the fridge.",
       },
     ],
@@ -279,29 +255,23 @@ export const ARTICLES: readonly Article[] = [
     sections: [
       {
         heading: "Share a list with Google Keep",
-        body: "You each need the Google Keep app and a Google Account. Only one of you has to do this:",
+        body: "You each need the Google Keep app and a Google Account. Only one of you has to do this. If that person deletes the list later, it disappears for everybody:",
         steps: [
-          "Open Google Keep, make a new list and call it something like “Groceries”",
+          "Open Google Keep and make a new list",
           "Open the action menu in the note and choose Collaborators (Collaborator on Android)",
           "Type the other person's email address and choose it",
           "Tap Done on iPhone, or Save on Android",
-          "Ask the other person to open Keep and check that the list is there",
         ],
       },
       {
         heading: "The alternative: a list that comes from your dinners",
-        body: "A notes app shares the list, but you still have to work out what goes on it. Renity is a meal planner for the whole household with the shopping list built in, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
+        body: "Keep shares the list, but you still have to work out what goes on it. Renity is a meal planner with the shopping list built in, for both iPhone and Android:",
         points: [
           "Plan the week's dinners, and Renity makes the list from the recipes",
           "Ingredients that appear in several recipes are added together",
-          "Items are sorted by category, so you don't walk back and forth in the store",
-          "Everyone in the household shares the list and sees what's checked off",
+          "Everyone in the household sees what's checked off",
         ],
         aboutRenity: "list",
-      },
-      {
-        heading: "Know who owns the list in Keep",
-        body: "Everyone you add can edit the list. But if the person who made it deletes it, it disappears for everybody. Keep one list and clear it after each trip, instead of making a new one every week.",
       },
       {
         heading: "Why Apple Reminders is harder",
@@ -313,14 +283,7 @@ export const ARTICLES: readonly Article[] = [
           src: "/assets/journal/couple-shopping-phone.jpg",
           alt: "Two people looking at one phone while they shop for groceries",
         },
-        body: "Most trouble with a shared list has nothing to do with the phones. A few habits help:",
-        points: [
-          "Add things the moment you run out, not right before you leave",
-          "Write the amount, so nobody has to call and ask",
-          "Group things the way your store is laid out, with vegetables first and frozen food last",
-          "Check items off as you go, especially if two of you are in the store",
-          "Agree on who's shopping, so you don't both come home with milk",
-        ],
+        body: "Most trouble with a shared list has nothing to do with the phones. Add things the moment you run out, write the amount so nobody has to call and ask, and agree on who's shopping. Then you don't both come home with milk.",
       },
     ],
     sources: [

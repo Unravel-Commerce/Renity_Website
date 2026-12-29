@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "../../../components/seo/JsonLd";
 import DownloadCTA from "../../../components/sections/DownloadCTA";
 import JoinWaitlistButton from "../../../components/sections/JoinWaitlistButton";
+import AppScreens from "../../../components/ui/AppScreens";
 import ArticleCard from "../../../components/ui/ArticleCard";
 import Breadcrumb from "../../../components/ui/Breadcrumb";
 import SectionWrapper from "../../../components/ui/SectionWrapper";
@@ -51,8 +52,8 @@ const linkClasses =
   "font-medium text-renity-primary underline underline-offset-4 hover:brightness-75";
 
 const textClasses =
-  "text-base leading-relaxed text-renity-text/80 sm:text-lg";
-const listClasses = `mt-4 space-y-2 ${textClasses}`;
+  "text-[1.0625rem] leading-relaxed text-renity-text/80 sm:text-lg";
+const listClasses = `mt-4 space-y-3 ${textClasses}`;
 
 function SectionText({ section }: { section: ArticleSection }) {
   return (
@@ -124,7 +125,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </time>
           </p>
 
-          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-3xl">
+          <div className="relative mt-8 aspect-[4/3] sm:aspect-[16/9] overflow-hidden rounded-3xl">
             <Image
               src={article.cover.src}
               alt={article.cover.alt}
@@ -136,43 +137,31 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             />
           </div>
 
-          <p className={`mt-8 ${textClasses}`}>
-            {article.answer}
-          </p>
+          <p className={`mt-8 ${textClasses}`}>{article.answer}</p>
 
           {article.sections.map((section) =>
             section.aboutRenity ? (
-              <section
-                key={section.heading}
-                className="mt-12 grid items-center gap-8 md:grid-cols-[1fr_220px] md:gap-12"
-              >
-                <div>
-                  <SectionText section={section} />
-                  <div className="mt-8 flex flex-col items-start gap-4">
-                    <JoinWaitlistButton />
-                    {feature && (
-                      <Link
-                        href={featurePath(feature.slug)}
-                        className={linkClasses}
-                      >
-                        See how the {feature.name.toLowerCase()} works
-                      </Link>
-                    )}
-                  </div>
+              <section key={section.heading} className="mt-12">
+                <div className="mb-8">
+                  <AppScreens first={section.aboutRenity} />
                 </div>
-                {section.image && (
-                  <Image
-                    {...section.image}
-                    alt={section.image.alt}
-                    sizes="220px"
-                    className="mx-auto h-auto w-[220px] rounded-3xl border border-renity-border shadow-md"
-                  />
-                )}
+                <SectionText section={section} />
+                <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+                  <JoinWaitlistButton className="min-h-12 w-full sm:w-auto" />
+                  {feature && (
+                    <Link
+                      href={featurePath(feature.slug)}
+                      className={`text-center ${linkClasses}`}
+                    >
+                      See how the {feature.name.toLowerCase()} works
+                    </Link>
+                  )}
+                </div>
               </section>
             ) : (
               <section key={section.heading} className="mt-12">
                 {section.photo && (
-                  <div className="relative mb-8 aspect-[16/9] overflow-hidden rounded-3xl">
+                  <div className="relative mb-8 aspect-[4/3] sm:aspect-[16/9] overflow-hidden rounded-3xl">
                     <Image
                       src={section.photo.src}
                       alt={section.photo.alt}

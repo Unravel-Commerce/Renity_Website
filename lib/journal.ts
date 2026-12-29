@@ -1,3 +1,5 @@
+import type { AppScreen } from "../components/ui/AppScreens";
+
 export interface ArticleSection {
   heading: string;
   body: string;
@@ -9,9 +11,9 @@ export interface ArticleSection {
   points?: readonly string[];
   // List with a bold label on each line, such as the days of a week.
   labeled?: readonly { label: string; text: string }[];
-  image?: { src: string; alt: string; width: number; height: number };
-  // The section that presents Renity: adds the waitlist button and feature link.
-  aboutRenity?: boolean;
+  // Set on the section that presents Renity: the app screen shown in front.
+  // Also adds the waitlist button and feature link.
+  aboutRenity?: AppScreen;
 }
 
 export interface Article {
@@ -47,15 +49,15 @@ export const ARTICLES: readonly Article[] = [
     summary:
       "Three questions that settle tonight's dinner, and a way to stop deciding every day.",
     answer:
-      "Don't start with what you feel like. Start with how much time you have, then what needs to be eaten soon, and choose between the few dinners that are left. To avoid the question tomorrow, decide several dinners at once with the people you live with. Renity is made for that, and you can join the waitlist for iPhone and Android.",
+      "Don't start with what you feel like. Start with how much time you have, what needs to be eaten soon and who's eating, then choose between the few dinners that are left. To skip the question tomorrow, plan several dinners at once. Renity is made for that, and you can join the waitlist for iPhone and Android.",
     cover: {
       src: "/assets/feature_plan.png",
       alt: "Couple choosing the week's dinners at a kitchen table",
     },
     sections: [
       {
-        heading: "Settle tonight's dinner with three questions",
-        body: "“What do you feel like?” is hard to answer, because it could be anything. These questions are easier, and each one rules something out:",
+        heading: "Decide tonight's dinner with three questions",
+        body: "“What do you feel like?” is hard to answer, because it could be anything. These are easier:",
         steps: [
           "How much time do you have? Rule out anything that takes longer",
           "What in the fridge won't last? Build dinner around that",
@@ -64,50 +66,29 @@ export const ARTICLES: readonly Article[] = [
       },
       {
         heading: "Or decide once, for the whole week",
-        body: "The tiring part is getting the same question every day, often alone. Renity is a meal planner that the whole household shares, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
+        body: "The tiring part is getting the same question every day. Renity is a meal planner that the whole household shares, so you can answer it once:",
         points: [
-          "Say what you have in the fridge, and Renity suggests a few dinners you can make with it",
-          "Put the dinners you choose in a week plan that everyone sees and can change",
-          "Choose who's cooking, and they get a notification",
-          "The shopping list is made from the dinners in the plan",
+          "Say what you have in the fridge, and get dinners you can make with it",
+          "Put them in a week plan that everyone sees",
+          "Get the shopping list made from the plan",
         ],
-        image: {
-          src: "/assets/journal/renity-week-plan.jpg",
-          alt: "The week planner in Renity, with dinners planned for each day",
-          width: 1080,
-          height: 1925,
-        },
-        aboutRenity: true,
+        aboutRenity: "plan",
       },
       {
-        heading: "When nobody agrees",
+        heading: "When you can't agree on dinner",
         photo: {
           src: "/assets/journal/pasta-with-greens.jpg",
           alt: "A bowl of pasta with cheese and leafy greens",
         },
-        body: "“I don't mind” isn't something you can cook. So make the choice smaller, and share it:",
-        points: [
-          "Try five, three, one: one person names five dinners, the other keeps three, and the first picks one",
-          "Give each person a day when they decide. The others can suggest, but not veto",
-          "With young kids, an adult picks two dinners and a child chooses between them",
-        ],
+        body: "“I don't mind” isn't something you can cook. Try five, three, one instead: one person names five dinners, the other keeps three, and the first picks one. With young kids, pick two dinners yourself and let them choose.",
       },
       {
-        heading: "Write down the dinners you already like",
-        body: "It's hard to remember what you like when you're hungry. So make a list on paper on a calm day, and hang it on the fridge:",
-        steps: [
-          "Each person writes down three dinners they'd happily eat again",
-          "Put a star next to the quick ones",
-          "When someone gets tired of a dinner, they suggest the one that replaces it",
-        ],
-      },
-      {
-        heading: "When you're too tired to choose",
+        heading: "When you're too tired to decide",
         photo: {
           src: "/assets/journal/open-fridge.jpg",
           alt: "Person taking food out of an open fridge",
         },
-        body: "Agree on one dinner that's always the answer when nobody has the energy, such as eggs on toast or a frozen pizza. Whoever does the shopping makes sure you always have it at home. Then you've already decided, and nobody has to feel bad about it.",
+        body: "Agree on one dinner that's always the answer, such as eggs on toast or a frozen pizza, and always have it at home. Then it's already decided, and nobody has to feel bad about it.",
       },
     ],
     sources: [],
@@ -149,13 +130,7 @@ export const ARTICLES: readonly Article[] = [
           "Say what you have at home, and Renity suggests a few recipes",
           "Everyone in the household sees the same list, so it's easier to avoid buying things twice",
         ],
-        image: {
-          src: "/assets/journal/renity-list-with-amounts.jpg",
-          alt: "A shopping list in Renity that shows how much to buy, such as 455 grams of ground beef",
-          width: 1080,
-          height: 1923,
-        },
-        aboutRenity: true,
+        aboutRenity: "list",
       },
       {
         heading: "One chicken, one cabbage, five dinners",
@@ -241,13 +216,7 @@ export const ARTICLES: readonly Article[] = [
           "The shopping list is made from the dinners in the plan",
           "Cook mode shows one step at a time, so it's easier for someone else to take over",
         ],
-        image: {
-          src: "/assets/journal/renity-week-plan.jpg",
-          alt: "The week planner in Renity, with dinners planned for each day",
-          width: 1080,
-          height: 1925,
-        },
-        aboutRenity: true,
+        aboutRenity: "plan",
       },
       {
         heading: "One week, two practices and a pile of homework",
@@ -328,13 +297,7 @@ export const ARTICLES: readonly Article[] = [
           "Items are sorted by category, so you don't walk back and forth in the store",
           "Everyone in the household shares the list and sees what's checked off",
         ],
-        image: {
-          src: "/assets/journal/renity-shopping-list.jpg",
-          alt: "A shopping list in Renity, sorted by category, with two items checked off",
-          width: 886,
-          height: 1580,
-        },
-        aboutRenity: true,
+        aboutRenity: "list",
       },
       {
         heading: "Know who owns the list in Keep",

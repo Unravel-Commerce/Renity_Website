@@ -8,10 +8,10 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className="mb-8 text-sm">
-      <ol className="flex flex-wrap items-center gap-2 text-renity-text/70">
+      <ol className="flex items-center gap-2 text-renity-text/70">
         {items.map((item, i) =>
           i === items.length - 1 ? (
-            <li key={item.path} aria-current="page">
+            <li key={item.path} aria-current="page" className="min-w-0 truncate">
               {item.name}
             </li>
           ) : (

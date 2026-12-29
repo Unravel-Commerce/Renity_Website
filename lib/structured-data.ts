@@ -84,7 +84,6 @@ export function articleSchema(
   article: Article,
   path: string
 ): Record<string, unknown> {
-  const image = article.sections.find((section) => section.image)?.image;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -94,7 +93,7 @@ export function articleSchema(
     datePublished: article.published,
     dateModified: article.updated,
     inLanguage: "en",
-    ...(image && { image: absoluteUrl(image.src) }),
+    image: absoluteUrl(article.cover.src),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
   };

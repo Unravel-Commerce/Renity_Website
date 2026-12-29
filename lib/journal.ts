@@ -16,6 +16,8 @@ export interface Article {
   metaTitle: string;
   metaDescription: string;
   heading: string;
+  // One short sentence for the cards on the front page and the journal page.
+  summary: string;
   // The answer itself, in two or three sentences.
   answer: string;
   // Photo on the cards on the front page and the journal page.
@@ -38,6 +40,8 @@ export const ARTICLES: readonly Article[] = [
     metaDescription:
       "Spend less on food without living on noodles. Plan around what you already have, see an example week where dinners share ingredients, and waste less.",
     heading: "How to cut your grocery bill without eating worse",
+    summary:
+      "Plan around the food you already have, with an example week where dinners share ingredients.",
     answer:
       "Start with the food you already have, plan the week's dinners around it, and buy only what those dinners need. That way you save on food you'd otherwise throw away, not on what you eat. Renity makes the shopping list from the dinners you plan, and you can join the waitlist for iPhone and Android.",
     cover: {
@@ -119,6 +123,8 @@ export const ARTICLES: readonly Article[] = [
     metaDescription:
       "Practice, homework and no time to shop? Match each dinner to the evening it's for. Here's how, with an example week and a backup for when the plan falls apart.",
     heading: "How to plan dinners for a busy week with kids",
+    summary:
+      "Match each dinner to the evening it's for, with a backup for when the plan falls apart.",
     answer:
       "Look at the calendar before you look at recipes. Match each dinner to the time you really have that evening, and agree on who cooks when. Renity keeps that plan where the whole household can see it, and you can join the waitlist for iPhone and Android.",
     cover: {
@@ -195,6 +201,8 @@ export const ARTICLES: readonly Article[] = [
     metaDescription:
       "One of you has an iPhone and the other has Android? Here's how to share one grocery list with Google Keep, why Apple Reminders is harder, and what to do in the store.",
     heading: "How to share a grocery list between iPhone and Android",
+    summary:
+      "Share one list with Google Keep, and see why Apple Reminders is harder.",
     answer:
       "Use an app that exists on both phones. For a plain list, Google Keep is enough: make a list, add the other person as a collaborator, and you both edit the same note. If you'd rather have the list made from the dinners you plan, that's what Renity is for. You can join the waitlist for iPhone and Android.",
     cover: {

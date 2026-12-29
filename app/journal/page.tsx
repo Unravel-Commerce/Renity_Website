@@ -37,7 +37,7 @@ export default function JournalPage() {
           <ul className="mt-10 grid gap-4">
             {latestArticles(ARTICLES.length).map((article) => (
               <li key={article.slug}>
-                <ArticleCard article={article} headingLevel="h2" />
+                <ArticleCard article={article} headingLevel="h2" layout="row" />
               </li>
             ))}
           </ul>

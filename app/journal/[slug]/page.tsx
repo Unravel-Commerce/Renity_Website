@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import JsonLd from "../../../components/seo/JsonLd";
 import DownloadCTA from "../../../components/sections/DownloadCTA";
 import JoinWaitlistButton from "../../../components/sections/JoinWaitlistButton";
+import ArticleCard from "../../../components/ui/ArticleCard";
 import Breadcrumb from "../../../components/ui/Breadcrumb";
 import SectionWrapper from "../../../components/ui/SectionWrapper";
 import { featurePath, getFeaturePage } from "../../../lib/features";
 import {
+  type ArticleSection,
   ARTICLES,
   articlePath,
   getArticle,
@@ -45,10 +47,50 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-const listClasses =
-  "mt-4 space-y-2 pl-5 text-base leading-relaxed text-renity-text/80 marker:text-renity-primary sm:text-lg";
 const linkClasses =
   "font-medium text-renity-primary underline underline-offset-4 hover:brightness-75";
+
+const textClasses =
+  "text-base leading-relaxed text-renity-text/80 sm:text-lg";
+const listClasses = `mt-4 space-y-2 ${textClasses}`;
+
+function SectionText({ section }: { section: ArticleSection }) {
+  return (
+    <>
+      <h2 className="text-xl font-bold text-renity-text sm:text-2xl">
+        {section.heading}
+      </h2>
+      <p className={`mt-3 ${textClasses}`}>{section.body}</p>
+      {section.steps && (
+        <ol className={`list-decimal pl-6 ${listClasses}`}>
+          {section.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
+      {section.points && (
+        <ul className={`list-disc pl-6 ${listClasses}`}>
+          {section.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
+      {section.labeled && (
+        <ul className={listClasses}>
+          {section.labeled.map(({ label, text }) => (
+            <li key={label}>
+              <strong className="font-semibold text-renity-text">
+                {label}
+                {label.endsWith("?") ? "" : ":"}
+              </strong>{" "}
+              {text}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const article = getArticle((await params).slug);
@@ -82,88 +124,103 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </time>
           </p>
 
-          <p className="mt-8 rounded-2xl bg-renity-bg-light px-6 py-5 text-lg leading-relaxed text-renity-text">
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-3xl">
+            <Image
+              src={article.cover.src}
+              alt={article.cover.alt}
+              fill
+              preload
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: article.cover.position }}
+            />
+          </div>
+
+          <p className={`mt-8 ${textClasses}`}>
             {article.answer}
           </p>
 
-          {article.sections.map((section) => (
-            <section key={section.heading} className="mt-12">
-              <h2 className="text-xl font-bold text-renity-text sm:text-2xl">
-                {section.heading}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-renity-text/80 sm:text-lg">
-                {section.body}
-              </p>
-              {section.steps && (
-                <ol className={`list-decimal ${listClasses}`}>
-                  {section.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-              )}
-              {section.points && (
-                <ul className={`list-disc ${listClasses}`}>
-                  {section.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              )}
-              {section.image && (
-                <Image
-                  {...section.image}
-                  alt={section.image.alt}
-                  sizes="280px"
-                  className="mx-auto mt-8 h-auto w-[280px] rounded-3xl border border-renity-border shadow-md"
-                />
-              )}
-              {section.aboutRenity && (
-                <div className="mt-8 flex flex-col items-center gap-4 text-center">
-                  <JoinWaitlistButton />
-                  {feature && (
-                    <Link
-                      href={featurePath(feature.slug)}
-                      className={linkClasses}
-                    >
-                      See how the {feature.name.toLowerCase()} works
-                    </Link>
-                  )}
+          {article.sections.map((section) =>
+            section.aboutRenity ? (
+              <section
+                key={section.heading}
+                className="mt-12 grid items-center gap-8 md:grid-cols-[1fr_220px] md:gap-12"
+              >
+                <div>
+                  <SectionText section={section} />
+                  <div className="mt-8 flex flex-col items-start gap-4">
+                    <JoinWaitlistButton />
+                    {feature && (
+                      <Link
+                        href={featurePath(feature.slug)}
+                        className={linkClasses}
+                      >
+                        See how the {feature.name.toLowerCase()} works
+                      </Link>
+                    )}
+                  </div>
                 </div>
-              )}
-            </section>
-          ))}
+                {section.image && (
+                  <Image
+                    {...section.image}
+                    alt={section.image.alt}
+                    sizes="220px"
+                    className="mx-auto h-auto w-[220px] rounded-3xl border border-renity-border shadow-md"
+                  />
+                )}
+              </section>
+            ) : (
+              <section key={section.heading} className="mt-12">
+                {section.photo && (
+                  <div className="relative mb-8 aspect-[16/9] overflow-hidden rounded-3xl">
+                    <Image
+                      src={section.photo.src}
+                      alt={section.photo.alt}
+                      fill
+                      sizes="(min-width: 768px) 768px, 100vw"
+                      className="object-cover"
+                      style={{ objectPosition: section.photo.position }}
+                    />
+                  </div>
+                )}
+                <SectionText section={section} />
+              </section>
+            ),
+          )}
 
           {others.length > 0 && (
             <section className="mt-14">
               <h2 className="text-xl font-bold text-renity-text sm:text-2xl">
                 More from the journal
               </h2>
-              <ul className="mt-4 grid gap-3">
+              <ul className="mt-6 grid gap-6 sm:grid-cols-2">
                 {others.map((other) => (
                   <li key={other.slug}>
-                    <Link
-                      href={articlePath(other.slug)}
-                      className="block rounded-2xl border border-renity-border bg-white px-5 py-4 text-sm font-semibold text-renity-text transition-colors hover:border-renity-primary hover:text-renity-primary"
-                    >
-                      {other.heading}
-                    </Link>
+                    <ArticleCard
+                      article={other}
+                      headingLevel="h3"
+                      layout="column"
+                    />
                   </li>
                 ))}
               </ul>
             </section>
           )}
 
-          <section className="mt-14 border-t border-renity-border pt-6 text-sm text-renity-text/70">
-            <h2 className="font-semibold text-renity-text">Sources</h2>
-            <ul className="mt-2 space-y-1">
-              {article.sources.map((source) => (
-                <li key={source.href}>
-                  <a href={source.href} className="underline underline-offset-4 hover:text-renity-primary">
-                    {source.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {article.sources.length > 0 && (
+            <section className="mt-14 border-t border-renity-border pt-6 text-sm text-renity-text/70">
+              <h2 className="font-semibold text-renity-text">Sources</h2>
+              <ul className="mt-2 space-y-1">
+                {article.sources.map((source) => (
+                  <li key={source.href}>
+                    <a href={source.href} className="underline underline-offset-4 hover:text-renity-primary">
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
       </SectionWrapper>
 

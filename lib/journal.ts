@@ -1,10 +1,14 @@
 export interface ArticleSection {
   heading: string;
   body: string;
+  // Wide photo above the heading.
+  photo?: { src: string; alt: string; position?: string };
   // Numbered list, for things done in order.
   steps?: readonly string[];
   // Bulleted list.
   points?: readonly string[];
+  // List with a bold label on each line, such as the days of a week.
+  labeled?: readonly { label: string; text: string }[];
   image?: { src: string; alt: string; width: number; height: number };
   // The section that presents Renity: adds the waitlist button and feature link.
   aboutRenity?: boolean;
@@ -20,10 +24,10 @@ export interface Article {
   summary: string;
   // The answer itself, in two or three sentences.
   answer: string;
-  // Photo on the cards on the front page and the journal page.
+  // Photo at the top of the article and on the cards that link to it.
   cover: { src: string; alt: string; position?: string };
   sections: readonly ArticleSection[];
-  // Pages that back up the facts.
+  // Pages that back up the facts. Empty when the article states none.
   sources: readonly { label: string; href: string }[];
   // Slug in lib/features.ts. The feature page links back to the article.
   feature: string;
@@ -35,11 +39,99 @@ export interface Article {
 // One article per question. It must help people who never install Renity.
 export const ARTICLES: readonly Article[] = [
   {
+    slug: "decide-what-to-eat-for-dinner",
+    metaTitle: "How to Decide What to Eat for Dinner",
+    metaDescription:
+      "Stuck on what's for dinner? Three questions that settle it tonight, a fair way to choose when nobody agrees, and how to stop deciding every single day.",
+    heading: "How to decide what to eat for dinner",
+    summary:
+      "Three questions that settle tonight's dinner, and a way to stop deciding every day.",
+    answer:
+      "Don't start with what you feel like. Start with how much time you have, then what needs to be eaten soon, and choose between the few dinners that are left. To avoid the question tomorrow, decide several dinners at once with the people you live with. Renity is made for that, and you can join the waitlist for iPhone and Android.",
+    cover: {
+      src: "/assets/feature_plan.png",
+      alt: "Couple choosing the week's dinners at a kitchen table",
+    },
+    sections: [
+      {
+        heading: "Settle tonight's dinner with three questions",
+        body: "“What do you feel like?” is hard to answer, because it could be anything. These questions are easier, and each one rules something out:",
+        steps: [
+          "How long until you need to eat? If it's 45 minutes, anything that needs an hour in the oven is out",
+          "What in the fridge won't last much longer? Build dinner around that",
+          "Who's eating? Leave out what one of them won't touch, and save the big pot for a day when everyone's home",
+        ],
+      },
+      {
+        heading: "Or decide once, for the whole week",
+        body: "The tiring part is getting the same question every day, often alone. Renity is a meal planner that the whole household shares, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
+        points: [
+          "Say what you have at home and what you'd like, such as “something quick”, and Renity suggests a few recipes",
+          "Put the dinners you choose in a week plan that everyone sees and can change",
+          "Choose who's cooking, and they get a notification",
+          "The shopping list is made from the dinners in the plan",
+        ],
+        image: {
+          src: "/assets/journal/renity-week-plan.jpg",
+          alt: "The week planner in Renity, with dinners planned for each day",
+          width: 1080,
+          height: 1925,
+        },
+        aboutRenity: true,
+      },
+      {
+        heading: "An example: it's 5:30, and everyone leaves in an hour",
+        photo: {
+          src: "/assets/journal/pasta-with-greens.jpg",
+          alt: "A bowl of pasta with cheese and leafy greens",
+        },
+        body: "You have eggs, pasta, some cheese, chicken in the freezer and half a bag of spinach that's starting to wilt. Ask the three questions, and there's one dinner left:",
+        labeled: [
+          { label: "How long?", text: "An hour, including eating. The frozen chicken is out." },
+          { label: "What won't last?", text: "The spinach. It goes in tonight." },
+          { label: "Who's eating?", text: "Four people, and one doesn't like eggs. No omelet." },
+          { label: "Dinner", text: "Pasta with spinach and cheese." },
+        ],
+      },
+      {
+        heading: "When nobody agrees",
+        body: "“I don't mind” isn't something you can cook. So make the choice smaller, and share it:",
+        points: [
+          "Try five, three, one: one person names five dinners you could make tonight, the other keeps three, and the first person picks one of those",
+          "Give each person a day when they decide. The others can suggest, but not veto",
+          "With young kids, an adult picks two dinners and a child chooses between them",
+        ],
+      },
+      {
+        heading: "Write down the dinners you already like",
+        body: "It's hard to remember what you like when you're hungry. Make the list once, on a calm day, and choose from it when you're not:",
+        steps: [
+          "Each person writes down three dinners they'd happily eat again",
+          "Put them in one list, sorted by time: under 30 minutes, about an hour, and longer",
+          "Mark the ones you can make from the pantry and freezer alone. Those are for days when nobody has shopped",
+          "When someone gets tired of a dinner, they suggest the one that replaces it",
+        ],
+      },
+      {
+        heading: "When you're too tired to choose",
+        photo: {
+          src: "/assets/journal/open-fridge.jpg",
+          alt: "Person taking food out of an open fridge",
+        },
+        body: "Agree on one dinner that's always the answer when nobody has the energy, such as eggs on toast or a frozen pizza. Whoever does the shopping makes sure you always have it at home. Then you've already decided, and nobody has to feel bad about it.",
+      },
+    ],
+    sources: [],
+    feature: "shared-meal-planner",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+  },
+  {
     slug: "cut-grocery-bill-without-eating-worse",
-    metaTitle: "How to Cut Your Grocery Bill Without Eating Worse",
+    metaTitle: "How to Lower Your Grocery Bill Without Eating Worse",
     metaDescription:
       "Spend less on food without living on noodles. Plan around what you already have, see an example week where dinners share ingredients, and waste less.",
-    heading: "How to cut your grocery bill without eating worse",
+    heading: "How to lower your grocery bill without eating worse",
     summary:
       "Plan around the food you already have, with an example week where dinners share ingredients.",
     answer:
@@ -51,7 +143,7 @@ export const ARTICLES: readonly Article[] = [
     sections: [
       {
         heading: "Plan around what you already have",
-        body: "According to the US Environmental Protection Agency, the average American family of four spends almost $3,000 a year on food that never gets eaten. So before you hunt for cheaper food, use up what you've bought:",
+        body: "The average American family of four spends almost $3,000 a year on food that never gets eaten, according to the US Environmental Protection Agency. That's the easiest part of the bill to lower, because nobody will miss it. So before you hunt for cheaper food, use up what you've bought:",
         steps: [
           "Look in the fridge, freezer and pantry, and note what needs to be eaten first",
           "Count how many dinners you'll really eat at home this week",
@@ -77,18 +169,26 @@ export const ARTICLES: readonly Article[] = [
         aboutRenity: true,
       },
       {
-        heading: "An example: five dinners that share ingredients",
-        body: "Here, one chicken, one cabbage, one bag of carrots and one bag of potatoes each go into two dinners. Swap in what your family likes:",
-        points: [
-          "Monday: roast chicken with carrots and potatoes",
-          "Tuesday: tacos with the rest of the chicken and half the cabbage",
-          "Wednesday: lentil soup with the rest of the carrots",
-          "Thursday: fried rice with eggs and the other half of the cabbage",
-          "Friday: baked potatoes, topped with whatever needs to be eaten",
+        heading: "One chicken, one cabbage, five dinners",
+        photo: {
+          src: "/assets/journal/roast-chicken-vegetables.jpg",
+          alt: "Roast chicken with vegetables in an oven dish",
+        },
+        body: "This is what a week can look like when dinners share ingredients. The chicken, the cabbage, the carrots and the potatoes each turn up twice. Swap in what your family likes:",
+        labeled: [
+          { label: "Monday", text: "Roast chicken with carrots and potatoes" },
+          { label: "Tuesday", text: "Tacos with the rest of the chicken and half the cabbage" },
+          { label: "Wednesday", text: "Lentil soup with the rest of the carrots" },
+          { label: "Thursday", text: "Fried rice with eggs and the other half of the cabbage" },
+          { label: "Friday", text: "Baked potatoes, topped with whatever needs to be eaten" },
         ],
       },
       {
         heading: "Spend less on the same good food",
+        photo: {
+          src: "/assets/journal/shopping-cart-phone.jpg",
+          alt: "Person with a full shopping cart checking their phone in the store",
+        },
         body: "None of these mean eating worse:",
         points: [
           "Make a dinner or two with beans, lentils or eggs, which often cost less than meat",
@@ -133,7 +233,7 @@ export const ARTICLES: readonly Article[] = [
     },
     sections: [
       {
-        heading: "Start with the calendar",
+        heading: "Start with the calendar, not the recipes",
         body: "Sit down together once a week, before anyone goes shopping, so the plan isn't one person's job:",
         steps: [
           "Find the tight evenings first: practice, homework, late meetings",
@@ -161,18 +261,26 @@ export const ARTICLES: readonly Article[] = [
         aboutRenity: true,
       },
       {
-        heading: "An example: a week with practice and homework",
-        body: "The dishes aren't the point. Each dinner fits the evening it's for:",
-        points: [
-          "Monday, plenty of time: a big pot of chili, enough for two dinners",
-          "Tuesday, practice at six: quesadillas before you leave",
-          "Wednesday, homework: sausages and vegetables on one sheet pan, in the oven while you help",
-          "Thursday, practice again: the rest of Monday's chili",
-          "Friday, everyone's tired: frozen pizza and some cut-up vegetables",
+        heading: "One week, two practices and a pile of homework",
+        photo: {
+          src: "/assets/journal/pot-of-chili.jpg",
+          alt: "Ground meat going into a pot of chili on the stove",
+        },
+        body: "Don't look at the dishes. Look at how each dinner fits the evening it's for:",
+        labeled: [
+          { label: "Monday, plenty of time", text: "A big pot of chili, enough for two dinners" },
+          { label: "Tuesday, practice at six", text: "Quesadillas before you leave" },
+          { label: "Wednesday, homework", text: "Sausages and vegetables on one sheet pan, in the oven while you help" },
+          { label: "Thursday, practice again", text: "The rest of Monday's chili" },
+          { label: "Friday, everyone's tired", text: "Frozen pizza and some cut-up vegetables" },
         ],
       },
       {
         heading: "Let the kids take part",
+        photo: {
+          src: "/assets/journal/cooking-with-child.jpg",
+          alt: "Adult and child preparing vegetables together at a kitchen counter",
+        },
         body: "Small jobs agreed in advance are easier than asking for help at the last minute:",
         points: [
           "Let each child choose one dinner, from two or three you're happy to make",
@@ -249,6 +357,10 @@ export const ARTICLES: readonly Article[] = [
       },
       {
         heading: "Make the list work in the store",
+        photo: {
+          src: "/assets/journal/couple-shopping-phone.jpg",
+          alt: "Two people looking at one phone while they shop for groceries",
+        },
         body: "Most trouble with a shared list has nothing to do with the phones. A few habits help:",
         points: [
           "Add things the moment you run out, not right before you leave",

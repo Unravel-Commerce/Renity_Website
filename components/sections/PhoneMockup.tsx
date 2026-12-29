@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import VideoLightbox from "../ui/VideoLightbox";
 
-const YOUTUBE_VIDEO_ID = "gqfMTNeLhxE";
+const YOUTUBE_VIDEO_ID = "H9nLkNKF1SU";
 
 export default function PhoneMockup() {
   const [lightboxOpen, setLightboxOpen] = useState(false);

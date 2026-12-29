@@ -255,7 +255,7 @@ export const ARTICLES: readonly Article[] = [
     sections: [
       {
         heading: "Share a list with Google Keep",
-        body: "You each need the Google Keep app and a Google Account. Only one of you has to do this. If that person deletes the list later, it disappears for everybody:",
+        body: "You each need the Google Keep app and a Google Account. If the person who made the list deletes it, it disappears for everybody, so agree on who that is. That person does this:",
         steps: [
           "Open Google Keep and make a new list",
           "Open the action menu in the note and choose Collaborators (Collaborator on Android)",

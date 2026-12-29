@@ -65,10 +65,10 @@ export const ARTICLES: readonly Article[] = [
           "Everyone in the household sees the same list, so it's easier to avoid buying things twice",
         ],
         image: {
-          src: "/assets/journal/renity-list-amounts.jpg",
-          alt: "A shopping list in Renity with amounts for each item, sorted by category",
+          src: "/assets/journal/renity-list-with-amounts.jpg",
+          alt: "A shopping list in Renity with amounts, sorted by category",
           width: 1080,
-          height: 1925,
+          height: 1923,
         },
         aboutRenity: true,
       },

@@ -33,6 +33,164 @@ export interface Article {
 // One article per question. It must help people who never install Renity.
 export const ARTICLES: readonly Article[] = [
   {
+    slug: "cut-grocery-bill-without-eating-worse",
+    metaTitle: "How to Cut Your Grocery Bill Without Eating Worse",
+    metaDescription:
+      "Spend less on food without living on noodles. Plan around what you already have, see an example week where dinners share ingredients, and waste less.",
+    heading: "How to cut your grocery bill without eating worse",
+    answer:
+      "Start with the food you already have, plan the week's dinners around it, and buy only what those dinners need. That way you save on food you'd otherwise throw away, not on what you eat. Renity makes the shopping list from the dinners you plan, and you can join the waitlist for iPhone and Android.",
+    cover: {
+      src: "/assets/feature_cook.png",
+      alt: "Person frying chopped vegetables in a cast-iron pan",
+    },
+    sections: [
+      {
+        heading: "Plan around what you already have",
+        body: "According to the US Environmental Protection Agency, the average American family of four spends almost $3,000 a year on food that never gets eaten. So before you hunt for cheaper food, use up what you've bought:",
+        steps: [
+          "Look in the fridge, freezer and pantry, and note what needs to be eaten first",
+          "Count how many dinners you'll really eat at home this week",
+          "Choose dinners that use up what you found, then dinners that share ingredients",
+          "Check what's on sale at your store, and swap a dinner if something fits",
+          "Write a list with amounts, and stick to it",
+        ],
+      },
+      {
+        heading: "Let the plan write the list",
+        body: "The tedious part is adding up amounts from several recipes. Renity does that for you. It's a meal planner for the whole household with the shopping list built in, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
+        points: [
+          "Plan the week's dinners, and get one list with the total amounts",
+          "Say what you have at home, and Renity suggests a few recipes",
+          "Everyone in the household sees the same list, so it's easier to avoid buying things twice",
+        ],
+        image: {
+          src: "/assets/journal/renity-list-amounts.jpg",
+          alt: "A shopping list in Renity with amounts for each item, sorted by category",
+          width: 1080,
+          height: 1925,
+        },
+        aboutRenity: true,
+      },
+      {
+        heading: "An example: five dinners that share ingredients",
+        body: "Here, one chicken, one cabbage, one bag of carrots and one bag of potatoes each go into two dinners. Swap in what your family likes:",
+        points: [
+          "Monday: roast chicken with carrots and potatoes",
+          "Tuesday: tacos with the rest of the chicken and half the cabbage",
+          "Wednesday: lentil soup with the rest of the carrots",
+          "Thursday: fried rice with eggs and the other half of the cabbage",
+          "Friday: baked potatoes, topped with whatever needs to be eaten",
+        ],
+      },
+      {
+        heading: "Spend less on the same good food",
+        body: "None of these mean eating worse:",
+        points: [
+          "Make a dinner or two with beans, lentils or eggs, which often cost less than meat",
+          "Use frozen vegetables when fresh ones would go bad before you get to them",
+          "Buy whole vegetables instead of pre-cut when you have time to chop",
+          "Compare the price per pound or ounce, not per package",
+          "Skip two-for-one deals unless you'll eat both",
+        ],
+      },
+      {
+        heading: "Give leftovers a day of their own",
+        body: "Leftovers get thrown away when nobody has planned to eat them. Put them in the week like any other dinner. The US Department of Agriculture says cooked leftovers keep for three to four days in the fridge. If you won't get to them in time, freeze them.",
+      },
+    ],
+    sources: [
+      {
+        label: "EPA: Preventing Wasted Food at Home",
+        href: "https://www.epa.gov/recycle/preventing-wasted-food-home",
+      },
+      {
+        label: "USDA: Leftovers and Food Safety",
+        href: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety",
+      },
+    ],
+    feature: "shared-shopping-list",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+  },
+  {
+    slug: "plan-dinners-busy-week-with-kids",
+    metaTitle: "How to Plan Dinners for a Busy Week With Kids",
+    metaDescription:
+      "Practice, homework and no time to shop? Match each dinner to the evening it's for. Here's how, with an example week and a backup for when the plan falls apart.",
+    heading: "How to plan dinners for a busy week with kids",
+    answer:
+      "Look at the calendar before you look at recipes. Match each dinner to the time you really have that evening, and decide who's cooking. Renity keeps that plan where the whole household can see it, and you can join the waitlist for iPhone and Android.",
+    cover: {
+      src: "/assets/feature_sync.png",
+      alt: "Family with three kids passing dishes around the dinner table",
+    },
+    sections: [
+      {
+        heading: "Start with the calendar",
+        body: "Do this once a week, before you shop:",
+        steps: [
+          "Write down what's happening each evening: practice, homework, late meetings",
+          "Mark each evening as no time, some time or plenty of time",
+          "Give the evenings with no time something quick, or something you've already made",
+          "Save new recipes for the evenings with plenty of time",
+          "Write down who's cooking, so nobody has to work it out at five o'clock",
+          "Leave one evening open, because something always changes",
+        ],
+      },
+      {
+        heading: "Keep the plan where everyone can see it",
+        body: "A plan on the fridge door works well, until you're at the store or still at work. Renity is a meal planner that the whole household shares, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
+        points: [
+          "Everyone sees the same week and can change it",
+          "Choose who's cooking, and they get a notification",
+          "The shopping list is made from the dinners in the plan",
+          "Cook mode shows one step at a time, so it's easier for someone else to take over",
+        ],
+        image: {
+          src: "/assets/journal/renity-week-plan.jpg",
+          alt: "The week planner in Renity, with dinners planned for each day",
+          width: 1080,
+          height: 1925,
+        },
+        aboutRenity: true,
+      },
+      {
+        heading: "An example: a week with practice and homework",
+        body: "The dishes aren't the point. Each dinner fits the evening it's for:",
+        points: [
+          "Monday, plenty of time: a big pot of chili, enough for two dinners",
+          "Tuesday, practice at six: quesadillas before you leave",
+          "Wednesday, homework: sausages and vegetables on one sheet pan, in the oven while you help",
+          "Thursday, practice again: the rest of Monday's chili",
+          "Friday, everyone's tired: frozen pizza and some cut-up vegetables",
+        ],
+      },
+      {
+        heading: "Let the kids take part",
+        body: "Dinner doesn't have to be one person's job. Start small:",
+        points: [
+          "Let each child choose one dinner",
+          "Younger kids can wash vegetables and set the table",
+          "Teenagers can make one dinner they know well",
+        ],
+      },
+      {
+        heading: "When the plan falls apart",
+        body: "Some weeks it will, and that's fine. Keep two dinners at home that need no shopping, such as pasta with a jar of sauce, or eggs on toast. Then move the dinner you skipped to another evening. If you've already cooked it, the US Department of Agriculture says it keeps for three to four days in the fridge.",
+      },
+    ],
+    sources: [
+      {
+        label: "USDA: Leftovers and Food Safety",
+        href: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety",
+      },
+    ],
+    feature: "shared-meal-planner",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+  },
+  {
     slug: "share-grocery-list-iphone-android",
     metaTitle: "How to Share a Grocery List Between iPhone and Android",
     metaDescription:

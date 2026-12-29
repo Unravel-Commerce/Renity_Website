@@ -8,7 +8,12 @@ import JoinWaitlistButton from "../../../components/sections/JoinWaitlistButton"
 import Breadcrumb from "../../../components/ui/Breadcrumb";
 import SectionWrapper from "../../../components/ui/SectionWrapper";
 import { featurePath, getFeaturePage } from "../../../lib/features";
-import { ARTICLES, getArticle, articlePath } from "../../../lib/journal";
+import {
+  ARTICLES,
+  articlePath,
+  getArticle,
+  latestArticles,
+} from "../../../lib/journal";
 import { pageMetadata } from "../../../lib/seo";
 import { articleSchema, breadcrumbSchema } from "../../../lib/structured-data";
 
@@ -51,6 +56,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const path = articlePath(article.slug);
   const feature = getFeaturePage(article.feature);
+  const others = latestArticles(ARTICLES.length)
+    .filter(({ slug }) => slug !== article.slug)
+    .slice(0, 2);
   const trail = [
     { name: "Home", path: "/" },
     { name: "Journal", path: "/journal" },
@@ -123,6 +131,26 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               )}
             </section>
           ))}
+
+          {others.length > 0 && (
+            <section className="mt-14">
+              <h2 className="text-xl font-bold text-renity-text sm:text-2xl">
+                More from the journal
+              </h2>
+              <ul className="mt-4 grid gap-3">
+                {others.map((other) => (
+                  <li key={other.slug}>
+                    <Link
+                      href={articlePath(other.slug)}
+                      className="block rounded-2xl border border-renity-border bg-white px-5 py-4 text-sm font-semibold text-renity-text transition-colors hover:border-renity-primary hover:text-renity-primary"
+                    >
+                      {other.heading}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="mt-14 border-t border-renity-border pt-6 text-sm text-renity-text/70">
             <h2 className="font-semibold text-renity-text">Sources</h2>

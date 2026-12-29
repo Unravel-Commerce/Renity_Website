@@ -8,7 +8,7 @@ const PAGES = [
   { path: "/", updated: "2026-12-28" },
   { path: "/contact", updated: "2026-05-30" },
   { path: "/delete-account", updated: "2026-12-27" },
-  { path: "/privacy", updated: "2026-12-27" },
+  { path: "/privacy", updated: "2026-12-29" },
   { path: "/terms", updated: "2026-09-23" },
 ];
 

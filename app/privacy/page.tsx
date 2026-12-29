@@ -411,11 +411,15 @@ const sections = [
     content: (
       <p>
         On our marketing website (<strong>renityapp.com</strong>) we use{" "}
-        <strong>Plausible Analytics</strong>, a privacy-friendly tool that is{" "}
-        <strong>cookieless</strong> and collects only aggregate statistics (such
-        as page views and referrers). It does not use cookies, does not track
-        you across sites, and does not collect personal data. We do not sell or
-        share this data.
+        <strong>Vercel Web Analytics</strong>, a privacy-friendly tool from the
+        company that hosts the site. It is <strong>cookieless</strong>. It
+        records the page visited, the referring site, approximate location
+        (country, region and city), and the type of device, operating system and
+        browser. We also count how often the waitlist form is opened and
+        completed, without your email address. Visits are told apart by a code
+        created from the request, which is discarded after 24 hours. We only see
+        aggregate statistics, and you are not tracked across other sites. We do
+        not sell this data.
       </p>
     ),
   },
@@ -470,7 +474,7 @@ export default function PrivacyPage() {
       <div className="flex-1 bg-renity-bg-light">
         <LegalPageLayout
           title="Privacy Policy"
-          lastUpdated="27 December 2026"
+          lastUpdated="29 December 2026"
           intro={
             <>
               Provided by <strong>Unravel AS</strong>. This policy describes how

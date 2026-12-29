@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { track } from "@vercel/analytics";
 import Modal from "../ui/Modal";
 import { joinWaitlist } from "../../app/actions/waitlist";
 
@@ -16,6 +17,11 @@ export default function WaitlistDialog({ open, onClose }: WaitlistDialogProps) {
     joinWaitlist,
     initialState
   );
+
+  // Counts the signup only. Never send the email address here.
+  useEffect(() => {
+    if (state.success) track("Waitlist joined");
+  }, [state]);
 
   return (
     <Modal open={open} onClose={onClose} labelledBy="waitlist-title">

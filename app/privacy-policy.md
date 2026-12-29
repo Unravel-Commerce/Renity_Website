@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 27 December 2026
+**Last updated:** 29 December 2026
 
 **Who is responsible:** **Unravel AS** · Moss, Norway · Org.nr. **934 054 423**  
 **Contact:** renity@unravelcommerce.com
@@ -153,7 +153,7 @@ Importing a URL pulls content from **other websites**. We don’t control those 
 
 ## Website analytics
 
-On our marketing website (**renityapp.com**) we use **Plausible Analytics**, a privacy-friendly tool that is **cookieless** and collects only aggregate statistics (such as page views and referrers). It does not use cookies, does not track you across sites, and does not collect personal data. We do not sell or share this data.
+On our marketing website (**renityapp.com**) we use **Vercel Web Analytics**, a privacy-friendly tool from the company that hosts the site. It is **cookieless**. It records the page visited, the referring site, approximate location (country, region and city), and the type of device, operating system and browser. We also count how often the waitlist form is opened and completed, without your email address. Visits are told apart by a code created from the request, which is discarded after 24 hours. We only see aggregate statistics, and you are not tracked across other sites. We do not sell this data.
 
 ---
 

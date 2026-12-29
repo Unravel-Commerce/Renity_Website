@@ -7,6 +7,7 @@ import {
   useCallback,
   type ReactNode,
 } from "react";
+import { track } from "@vercel/analytics";
 import WaitlistDialog from "./sections/WaitlistDialog";
 
 interface WaitlistContextValue {
@@ -29,7 +30,10 @@ export default function WaitlistProvider({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const openWaitlist = useCallback(() => setOpen(true), []);
+  const openWaitlist = useCallback(() => {
+    setOpen(true);
+    track("Waitlist opened");
+  }, []);
   const close = useCallback(() => setOpen(false), []);
 
   return (

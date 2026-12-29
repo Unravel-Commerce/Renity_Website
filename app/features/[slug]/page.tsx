@@ -6,12 +6,14 @@ import JsonLd from "../../../components/seo/JsonLd";
 import DownloadCTA from "../../../components/sections/DownloadCTA";
 import JoinWaitlistButton from "../../../components/sections/JoinWaitlistButton";
 import Accordion from "../../../components/ui/Accordion";
+import Breadcrumb from "../../../components/ui/Breadcrumb";
 import SectionWrapper from "../../../components/ui/SectionWrapper";
 import {
   FEATURE_PAGES,
   featurePath,
   getFeaturePage,
 } from "../../../lib/features";
+import { guidePath, guidesForFeature } from "../../../lib/guides";
 import { pageMetadata } from "../../../lib/seo";
 import { breadcrumbSchema, faqSchema } from "../../../lib/structured-data";
 
@@ -45,32 +47,24 @@ export default async function FeatureDetailPage({ params }: FeaturePageProps) {
   const related = page.related
     .map(getFeaturePage)
     .filter((item) => item !== undefined);
+  const guides = guidesForFeature(page.slug);
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: page.name, path: featurePath(page.slug) },
+  ];
 
   return (
     <>
       <JsonLd
         data={[
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: page.name, path: featurePath(page.slug) },
-          ]),
+          breadcrumbSchema(trail),
           faqSchema(page.faq),
         ]}
       />
 
       <SectionWrapper background="light">
         <div className="px-4 sm:px-0">
-          <nav aria-label="Breadcrumb" className="mb-8 text-sm">
-            <ol className="flex flex-wrap items-center gap-2 text-renity-text/70">
-              <li>
-                <Link href="/" className="hover:text-renity-primary">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page">{page.name}</li>
-            </ol>
-          </nav>
+          <Breadcrumb items={trail} />
 
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
@@ -136,6 +130,26 @@ export default async function FeatureDetailPage({ params }: FeaturePageProps) {
             Common questions
           </h2>
           <Accordion items={page.faq} />
+
+          {guides.length > 0 && (
+            <>
+              <h2 className="mb-4 mt-16 text-xl font-bold text-renity-text sm:text-2xl">
+                Related guides
+              </h2>
+              <ul className="grid gap-3">
+                {guides.map((guide) => (
+                  <li key={guide.slug}>
+                    <Link
+                      href={guidePath(guide.slug)}
+                      className="block rounded-2xl border border-renity-border bg-white px-5 py-4 text-sm font-semibold text-renity-text transition-colors hover:border-renity-primary hover:text-renity-primary"
+                    >
+                      {guide.heading}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <h2 className="mb-4 mt-16 text-xl font-bold text-renity-text sm:text-2xl">
             More from Renity

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FEATURE_PAGES, featurePath } from "../lib/features";
+import { GUIDES, guidePath } from "../lib/guides";
 import { absoluteUrl } from "../lib/seo";
 
 // Real dates of the last content change. Update them when a page changes:
@@ -18,7 +19,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     updated,
   }));
 
-  return [...PAGES, ...features].map(({ path, updated }) => ({
+  const guides = GUIDES.map(({ slug, updated }) => ({
+    path: guidePath(slug),
+    updated,
+  }));
+  // The list page changes when a guide does.
+  const latest = guides.map(({ updated }) => updated).sort().at(-1);
+  const guideList = latest ? [{ path: "/guides", updated: latest }] : [];
+
+  return [...PAGES, ...features, ...guideList, ...guides].map(({ path, updated }) => ({
     url: absoluteUrl(path),
     lastModified: updated,
   }));

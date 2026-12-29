@@ -1,5 +1,6 @@
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, ORG, absoluteUrl } from "./seo";
 import { type FaqItem } from "./faq";
+import { type Guide } from "./guides";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -76,6 +77,26 @@ export function breadcrumbSchema(
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+export function articleSchema(
+  guide: Guide,
+  path: string
+): Record<string, unknown> {
+  const image = guide.sections.find((section) => section.image)?.image;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.heading,
+    description: guide.metaDescription,
+    mainEntityOfPage: absoluteUrl(path),
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    inLanguage: "en",
+    ...(image && { image: absoluteUrl(image.src) }),
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
   };
 }
 

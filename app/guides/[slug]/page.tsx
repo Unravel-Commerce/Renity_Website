@@ -1,0 +1,139 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import JsonLd from "../../../components/seo/JsonLd";
+import DownloadCTA from "../../../components/sections/DownloadCTA";
+import Breadcrumb from "../../../components/ui/Breadcrumb";
+import SectionWrapper from "../../../components/ui/SectionWrapper";
+import { featurePath, getFeaturePage } from "../../../lib/features";
+import { GUIDES, getGuide, guidePath } from "../../../lib/guides";
+import { pageMetadata } from "../../../lib/seo";
+import { articleSchema, breadcrumbSchema } from "../../../lib/structured-data";
+
+interface GuidePageProps {
+  params: Promise<{ slug: string }>;
+}
+
+// Only the slugs in lib/guides.ts exist; anything else is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return GUIDES.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: GuidePageProps): Promise<Metadata> {
+  const guide = getGuide((await params).slug);
+  if (!guide) return {};
+  return pageMetadata({
+    title: guide.metaTitle,
+    description: guide.metaDescription,
+    path: guidePath(guide.slug),
+  });
+}
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
+const listClasses =
+  "mt-4 space-y-2 pl-5 text-base leading-relaxed text-renity-text/80 marker:text-renity-primary sm:text-lg";
+const linkClasses =
+  "font-medium text-renity-primary underline underline-offset-4 hover:brightness-75";
+
+export default async function GuideDetailPage({ params }: GuidePageProps) {
+  const guide = getGuide((await params).slug);
+  if (!guide) notFound();
+
+  const path = guidePath(guide.slug);
+  const feature = getFeaturePage(guide.feature);
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/guides" },
+    { name: guide.heading, path },
+  ];
+
+  return (
+    <>
+      <JsonLd data={[breadcrumbSchema(trail), articleSchema(guide, path)]} />
+
+      <SectionWrapper background="white">
+        <article className="mx-auto max-w-3xl px-4 sm:px-0">
+          <Breadcrumb items={trail} />
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-renity-text sm:text-4xl lg:text-5xl">
+            {guide.heading}
+          </h1>
+          <p className="mt-4 text-sm text-renity-text/70">
+            Updated{" "}
+            <time dateTime={guide.updated}>
+              {dateFormat.format(new Date(guide.updated))}
+            </time>
+          </p>
+
+          <p className="mt-8 rounded-2xl bg-renity-bg-light px-6 py-5 text-lg leading-relaxed text-renity-text">
+            {guide.answer}
+          </p>
+
+          {guide.sections.map((section) => (
+            <section key={section.heading} className="mt-12">
+              <h2 className="text-xl font-bold text-renity-text sm:text-2xl">
+                {section.heading}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-renity-text/80 sm:text-lg">
+                {section.body}
+              </p>
+              {section.steps && (
+                <ol className={`list-decimal ${listClasses}`}>
+                  {section.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              )}
+              {section.points && (
+                <ul className={`list-disc ${listClasses}`}>
+                  {section.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              )}
+              {section.image && (
+                <Image
+                  {...section.image}
+                  alt={section.image.alt}
+                  sizes="280px"
+                  className="mx-auto mt-8 h-auto w-[280px] rounded-3xl border border-renity-border shadow-md"
+                />
+              )}
+            </section>
+          ))}
+
+          {feature && (
+            <p className="mt-8 text-base sm:text-lg">
+              <Link href={featurePath(feature.slug)} className={linkClasses}>
+                See how the {feature.name.toLowerCase()} works in Renity
+              </Link>
+            </p>
+          )}
+
+          <section className="mt-14 border-t border-renity-border pt-6 text-sm text-renity-text/70">
+            <h2 className="font-semibold text-renity-text">Sources</h2>
+            <ul className="mt-2 space-y-1">
+              {guide.sources.map((source) => (
+                <li key={source.href}>
+                  <a href={source.href} className="underline underline-offset-4 hover:text-renity-primary">
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </article>
+      </SectionWrapper>
+
+      <DownloadCTA />
+    </>
+  );
+}

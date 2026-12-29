@@ -1,0 +1,107 @@
+export interface GuideSection {
+  heading: string;
+  body: string;
+  // Numbered list, for things done in order.
+  steps?: readonly string[];
+  // Bulleted list.
+  points?: readonly string[];
+  image?: { src: string; alt: string; width: number; height: number };
+}
+
+export interface Guide {
+  slug: string;
+  // <title> and meta description: what searchers see on Google.
+  metaTitle: string;
+  metaDescription: string;
+  heading: string;
+  // The answer itself, in two or three sentences.
+  answer: string;
+  sections: readonly GuideSection[];
+  // Pages that back up the facts.
+  sources: readonly { label: string; href: string }[];
+  // Slug in lib/features.ts. The feature page links back to the guide.
+  feature: string;
+  published: string;
+  // Real date of the last content change (used by the sitemap).
+  updated: string;
+}
+
+// One guide per question. It must help people who never install Renity.
+export const GUIDES: readonly Guide[] = [
+  {
+    slug: "share-grocery-list-iphone-android",
+    metaTitle: "How to Share a Grocery List Between iPhone and Android",
+    metaDescription:
+      "One of you has an iPhone and the other has Android? Here's how to share one grocery list with Google Keep, why Apple Reminders is harder, and what to do in the store.",
+    heading: "How to share a grocery list between iPhone and Android",
+    answer:
+      "Use an app that exists on both phones. For a plain list, Google Keep is enough: make a list, add the other person as a collaborator, and you both edit the same note. Apple's Reminders is a poor fit here, because there's no Reminders app for Android.",
+    sections: [
+      {
+        heading: "Share a list with Google Keep",
+        body: "You each need the Google Keep app and a Google Account. Only one of you has to do this:",
+        steps: [
+          "Open Google Keep, make a new list and call it something like “Groceries”",
+          "Open the action menu in the note and choose Collaborators (Collaborator on Android)",
+          "Type the other person's email address and choose it",
+          "Tap Done on iPhone, or Save on Android",
+          "Ask the other person to open Keep and check that the list is there",
+        ],
+      },
+      {
+        heading: "Know who owns the list",
+        body: "Everyone you add can edit the list. But if the person who made it deletes it, it disappears for everybody. Keep one list and clear it after each trip, instead of making a new one every week.",
+      },
+      {
+        heading: "Why Apple Reminders is harder",
+        body: "Reminders works well when everyone has an iPhone. A person with Android would need an Apple Account and would have to open the list in a browser at iCloud.com. Apple also says that some shared lists might not show up there. That's not something you want to find out in the dairy aisle.",
+      },
+      {
+        heading: "Make the list work in the store",
+        body: "Most trouble with a shared list has nothing to do with the phones. A few habits help:",
+        points: [
+          "Add things the moment you run out, not right before you leave",
+          "Write the amount, so nobody has to call and ask",
+          "Group things the way your store is laid out, with vegetables first and frozen food last",
+          "Check items off as you go, especially if two of you are in the store",
+          "Agree on who's shopping, so you don't both come home with milk",
+        ],
+      },
+      {
+        heading: "When a plain list isn't enough",
+        body: "In a notes app, you still have to work out what to buy. If most of your list comes from the dinners you plan, an app that makes the list from the recipes saves you that step. That's what we're building with Renity. You plan the week's meals, it adds the ingredients together and sorts them by category, and everyone in the household shares the list. It's coming soon to iPhone and Android.",
+        image: {
+          src: "/assets/guides/shared-list.jpg",
+          alt: "A shopping list in Renity, sorted by category, with two items checked off",
+          width: 886,
+          height: 1575,
+        },
+      },
+    ],
+    sources: [
+      {
+        label: "Google Keep Help: Share notes, lists & drawings",
+        href: "https://support.google.com/keep/answer/6101196",
+      },
+      {
+        label: "Apple Support: Share a reminder list on iCloud.com",
+        href: "https://support.apple.com/guide/icloud/share-a-reminder-list-mm4bb3fa6e/icloud",
+      },
+    ],
+    feature: "shared-shopping-list",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+  },
+];
+
+export function guidePath(slug: string): string {
+  return `/guides/${slug}`;
+}
+
+export function getGuide(slug: string): Guide | undefined {
+  return GUIDES.find((guide) => guide.slug === slug);
+}
+
+export function guidesForFeature(featureSlug: string): readonly Guide[] {
+  return GUIDES.filter((guide) => guide.feature === featureSlug);
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "../../../components/seo/JsonLd";
 import DownloadCTA from "../../../components/sections/DownloadCTA";
+import JoinWaitlistButton from "../../../components/sections/JoinWaitlistButton";
 import Breadcrumb from "../../../components/ui/Breadcrumb";
 import SectionWrapper from "../../../components/ui/SectionWrapper";
 import { featurePath, getFeaturePage } from "../../../lib/features";
@@ -107,16 +108,21 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                   className="mx-auto mt-8 h-auto w-[280px] rounded-3xl border border-renity-border shadow-md"
                 />
               )}
+              {section.aboutRenity && (
+                <div className="mt-8 flex flex-col items-center gap-4 text-center">
+                  <JoinWaitlistButton />
+                  {feature && (
+                    <Link
+                      href={featurePath(feature.slug)}
+                      className={linkClasses}
+                    >
+                      See how the {feature.name.toLowerCase()} works
+                    </Link>
+                  )}
+                </div>
+              )}
             </section>
           ))}
-
-          {feature && (
-            <p className="mt-8 text-base sm:text-lg">
-              <Link href={featurePath(feature.slug)} className={linkClasses}>
-                See how the {feature.name.toLowerCase()} works in Renity
-              </Link>
-            </p>
-          )}
 
           <section className="mt-14 border-t border-renity-border pt-6 text-sm text-renity-text/70">
             <h2 className="font-semibold text-renity-text">Sources</h2>

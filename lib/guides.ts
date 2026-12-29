@@ -6,6 +6,8 @@ export interface GuideSection {
   // Bulleted list.
   points?: readonly string[];
   image?: { src: string; alt: string; width: number; height: number };
+  // The section that presents Renity: adds the waitlist button and feature link.
+  aboutRenity?: boolean;
 }
 
 export interface Guide {
@@ -35,7 +37,7 @@ export const GUIDES: readonly Guide[] = [
       "One of you has an iPhone and the other has Android? Here's how to share one grocery list with Google Keep, why Apple Reminders is harder, and what to do in the store.",
     heading: "How to share a grocery list between iPhone and Android",
     answer:
-      "Use an app that exists on both phones. For a plain list, Google Keep is enough: make a list, add the other person as a collaborator, and you both edit the same note. Apple's Reminders is a poor fit here, because there's no Reminders app for Android.",
+      "Use an app that exists on both phones. For a plain list, Google Keep is enough: make a list, add the other person as a collaborator, and you both edit the same note. If you'd rather have the list made from the dinners you plan, that's what we're building with Renity, coming soon to both phones.",
     sections: [
       {
         heading: "Share a list with Google Keep",
@@ -49,12 +51,29 @@ export const GUIDES: readonly Guide[] = [
         ],
       },
       {
-        heading: "Know who owns the list",
+        heading: "The alternative: a list that comes from your dinners",
+        body: "A notes app shares the list, but you still have to work out what goes on it. That's why we're building Renity, a meal planner for the whole household with the shopping list built in. It's coming soon to iPhone and Android.",
+        points: [
+          "Plan the week's dinners, and Renity makes the list from the recipes",
+          "Ingredients that appear in several recipes are added together",
+          "Items are sorted by category, so you don't walk back and forth in the store",
+          "Everyone in the household shares the list and sees what's checked off",
+        ],
+        image: {
+          src: "/assets/guides/renity-shopping-list.jpg",
+          alt: "A shopping list in Renity, sorted by category, with two items checked off",
+          width: 886,
+          height: 1580,
+        },
+        aboutRenity: true,
+      },
+      {
+        heading: "Know who owns the list in Keep",
         body: "Everyone you add can edit the list. But if the person who made it deletes it, it disappears for everybody. Keep one list and clear it after each trip, instead of making a new one every week.",
       },
       {
         heading: "Why Apple Reminders is harder",
-        body: "Reminders works well when everyone has an iPhone. A person with Android would need an Apple Account and would have to open the list in a browser at iCloud.com. Apple also says that some shared lists might not show up there. That's not something you want to find out in the dairy aisle.",
+        body: "Reminders works well when everyone has an iPhone, but there's no Reminders app for Android. A person with Android would need an Apple Account and would have to open the list in a browser at iCloud.com. Apple also says that some shared lists might not show up there. That's not something you want to find out in the dairy aisle.",
       },
       {
         heading: "Make the list work in the store",
@@ -66,16 +85,6 @@ export const GUIDES: readonly Guide[] = [
           "Check items off as you go, especially if two of you are in the store",
           "Agree on who's shopping, so you don't both come home with milk",
         ],
-      },
-      {
-        heading: "When a plain list isn't enough",
-        body: "In a notes app, you still have to work out what to buy. If most of your list comes from the dinners you plan, an app that makes the list from the recipes saves you that step. That's what we're building with Renity. You plan the week's meals, it adds the ingredients together and sorts them by category, and everyone in the household shares the list. It's coming soon to iPhone and Android.",
-        image: {
-          src: "/assets/guides/shared-list.jpg",
-          alt: "A shopping list in Renity, sorted by category, with two items checked off",
-          width: 886,
-          height: 1580,
-        },
       },
     ],
     sources: [

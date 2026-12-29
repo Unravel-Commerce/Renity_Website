@@ -57,9 +57,9 @@ export const ARTICLES: readonly Article[] = [
         heading: "Settle tonight's dinner with three questions",
         body: "“What do you feel like?” is hard to answer, because it could be anything. These questions are easier, and each one rules something out:",
         steps: [
-          "How long until you need to eat? If it's 45 minutes, anything that needs an hour in the oven is out",
-          "What in the fridge won't last much longer? Build dinner around that",
-          "Who's eating? Leave out what one of them won't touch, and save the big pot for a day when everyone's home",
+          "How much time do you have? Rule out anything that takes longer",
+          "What in the fridge won't last? Build dinner around that",
+          "Who's eating? Skip what one of them won't touch",
         ],
       },
       {
@@ -80,24 +80,14 @@ export const ARTICLES: readonly Article[] = [
         aboutRenity: true,
       },
       {
-        heading: "An example: it's 5:30, and everyone leaves in an hour",
+        heading: "When nobody agrees",
         photo: {
           src: "/assets/journal/pasta-with-greens.jpg",
           alt: "A bowl of pasta with cheese and leafy greens",
         },
-        body: "You have eggs, pasta, some cheese, chicken in the freezer and half a bag of spinach that's starting to wilt. Ask the three questions, and there's one dinner left:",
-        labeled: [
-          { label: "How long?", text: "An hour, including eating. The frozen chicken is out." },
-          { label: "What won't last?", text: "The spinach. It goes in tonight." },
-          { label: "Who's eating?", text: "Four people, and one doesn't like eggs. No omelet." },
-          { label: "Dinner", text: "Pasta with spinach and cheese." },
-        ],
-      },
-      {
-        heading: "When nobody agrees",
         body: "“I don't mind” isn't something you can cook. So make the choice smaller, and share it:",
         points: [
-          "Try five, three, one: one person names five dinners you could make tonight, the other keeps three, and the first person picks one of those",
+          "Try five, three, one: one person names five dinners, the other keeps three, and the first picks one",
           "Give each person a day when they decide. The others can suggest, but not veto",
           "With young kids, an adult picks two dinners and a child chooses between them",
         ],
@@ -108,7 +98,7 @@ export const ARTICLES: readonly Article[] = [
         steps: [
           "Each person writes down three dinners they'd happily eat again",
           "Put them in one list, sorted by time: under 30 minutes, about an hour, and longer",
-          "Mark the ones you can make from the pantry and freezer alone. Those are for days when nobody has shopped",
+          "Mark the ones you can make without going shopping",
           "When someone gets tired of a dinner, they suggest the one that replaces it",
         ],
       },

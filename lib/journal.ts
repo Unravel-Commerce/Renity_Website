@@ -53,7 +53,7 @@ export const ARTICLES: readonly Article[] = [
           "Count how many dinners you'll really eat at home this week",
           "Choose dinners that use up what you found, then dinners that share ingredients",
           "Check what's on sale at your store, and swap a dinner if something fits",
-          "Write down what to buy and how much of it, and stick to the list",
+          "Next to each item, write how many dinners it's for, so you don't buy too much",
         ],
       },
       {
@@ -120,7 +120,7 @@ export const ARTICLES: readonly Article[] = [
       "Practice, homework and no time to shop? Match each dinner to the evening it's for. Here's how, with an example week and a backup for when the plan falls apart.",
     heading: "How to plan dinners for a busy week with kids",
     answer:
-      "Look at the calendar before you look at recipes. Match each dinner to the time you really have that evening, and decide who's cooking. Renity keeps that plan where the whole household can see it, and you can join the waitlist for iPhone and Android.",
+      "Look at the calendar before you look at recipes. Match each dinner to the time you really have that evening, and agree on who cooks when. Renity keeps that plan where the whole household can see it, and you can join the waitlist for iPhone and Android.",
     cover: {
       src: "/assets/feature_sync.png",
       alt: "Family with three kids passing dishes around the dinner table",
@@ -128,13 +128,12 @@ export const ARTICLES: readonly Article[] = [
     sections: [
       {
         heading: "Start with the calendar",
-        body: "Do this once a week, before you shop:",
+        body: "Sit down together once a week, before anyone goes shopping, so the plan isn't one person's job:",
         steps: [
-          "Write down what's happening each evening: practice, homework, late meetings",
-          "Mark each evening as no time, some time or plenty of time",
-          "Give the evenings with no time something quick, or something you've already made",
-          "Save new recipes for the evenings with plenty of time",
-          "Write down who's cooking, so nobody has to work it out at five o'clock",
+          "Find the tight evenings first: practice, homework, late meetings",
+          "Plan those dinners before the others. They need something quick, or something that's already cooked",
+          "Cook double on a calm evening, and save half for a tight one",
+          "Agree on who cooks when. Whoever gets home first is often the easiest choice",
           "Leave one evening open, because something always changes",
         ],
       },
@@ -170,9 +169,9 @@ export const ARTICLES: readonly Article[] = [
         heading: "Let the kids take part",
         body: "Dinner doesn't have to be one person's job. Start small:",
         points: [
-          "Let each child choose one dinner",
-          "Younger kids can wash vegetables and set the table",
-          "Teenagers can make one dinner they know well",
+          "Let each child choose one dinner, from two or three you're happy to make",
+          "Give younger kids the same job every time, such as washing the vegetables",
+          "Give a teenager one fixed evening, and let them decide what to make",
         ],
       },
       {

@@ -19,9 +19,9 @@ New users get a 30-day free trial with no payment details needed. After the tria
 - [Cook mode](https://renityapp.com/features/cook-mode): step-by-step guides with timers, scaled servings, and several recipes at once.
 - [Voice recipes and lists](https://renityapp.com/features/voice): add groceries, dictate or edit recipes, and get dinner ideas from what you have at home.
 
-## Guides
+## Journal
 
-- [How to share a grocery list between iPhone and Android](https://renityapp.com/guides/share-grocery-list-iphone-android): sharing one list with Google Keep, how Renity makes the list from planned dinners (join the waitlist), why Apple Reminders is harder, and habits that help in the store.
+- [How to share a grocery list between iPhone and Android](https://renityapp.com/journal/share-grocery-list-iphone-android): sharing one list with Google Keep, how Renity makes the list from planned dinners (join the waitlist), why Apple Reminders is harder, and habits that help in the store.
 
 ## Pages
 

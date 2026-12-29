@@ -13,7 +13,7 @@ import {
   featurePath,
   getFeaturePage,
 } from "../../../lib/features";
-import { guidePath, guidesForFeature } from "../../../lib/guides";
+import { articlePath, articlesForFeature } from "../../../lib/journal";
 import { pageMetadata } from "../../../lib/seo";
 import { breadcrumbSchema, faqSchema } from "../../../lib/structured-data";
 
@@ -47,7 +47,7 @@ export default async function FeatureDetailPage({ params }: FeaturePageProps) {
   const related = page.related
     .map(getFeaturePage)
     .filter((item) => item !== undefined);
-  const guides = guidesForFeature(page.slug);
+  const articles = articlesForFeature(page.slug);
   const trail = [
     { name: "Home", path: "/" },
     { name: page.name, path: featurePath(page.slug) },
@@ -131,19 +131,19 @@ export default async function FeatureDetailPage({ params }: FeaturePageProps) {
           </h2>
           <Accordion items={page.faq} />
 
-          {guides.length > 0 && (
+          {articles.length > 0 && (
             <>
               <h2 className="mb-4 mt-16 text-xl font-bold text-renity-text sm:text-2xl">
-                Related guides
+                From the journal
               </h2>
               <ul className="grid gap-3">
-                {guides.map((guide) => (
-                  <li key={guide.slug}>
+                {articles.map((article) => (
+                  <li key={article.slug}>
                     <Link
-                      href={guidePath(guide.slug)}
+                      href={articlePath(article.slug)}
                       className="block rounded-2xl border border-renity-border bg-white px-5 py-4 text-sm font-semibold text-renity-text transition-colors hover:border-renity-primary hover:text-renity-primary"
                     >
-                      {guide.heading}
+                      {article.heading}
                     </Link>
                   </li>
                 ))}

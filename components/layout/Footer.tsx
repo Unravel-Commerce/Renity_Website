@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FEATURE_PAGES, featurePath } from "../../lib/features";
 
 const FOOTER_LINKS = [
-  { label: "Guides", href: "/guides" },
+  { label: "Journal", href: "/journal" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
   { label: "Contact", href: "/contact" },

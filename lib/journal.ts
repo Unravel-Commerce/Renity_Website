@@ -1,4 +1,4 @@
-export interface GuideSection {
+export interface ArticleSection {
   heading: string;
   body: string;
   // Numbered list, for things done in order.
@@ -10,7 +10,7 @@ export interface GuideSection {
   aboutRenity?: boolean;
 }
 
-export interface Guide {
+export interface Article {
   slug: string;
   // <title> and meta description: what searchers see on Google.
   metaTitle: string;
@@ -18,18 +18,20 @@ export interface Guide {
   heading: string;
   // The answer itself, in two or three sentences.
   answer: string;
-  sections: readonly GuideSection[];
+  // Photo on the cards on the front page and the journal page.
+  cover: { src: string; alt: string; position?: string };
+  sections: readonly ArticleSection[];
   // Pages that back up the facts.
   sources: readonly { label: string; href: string }[];
-  // Slug in lib/features.ts. The feature page links back to the guide.
+  // Slug in lib/features.ts. The feature page links back to the article.
   feature: string;
   published: string;
   // Real date of the last content change (used by the sitemap).
   updated: string;
 }
 
-// One guide per question. It must help people who never install Renity.
-export const GUIDES: readonly Guide[] = [
+// One article per question. It must help people who never install Renity.
+export const ARTICLES: readonly Article[] = [
   {
     slug: "share-grocery-list-iphone-android",
     metaTitle: "How to Share a Grocery List Between iPhone and Android",
@@ -38,6 +40,11 @@ export const GUIDES: readonly Guide[] = [
     heading: "How to share a grocery list between iPhone and Android",
     answer:
       "Use an app that exists on both phones. For a plain list, Google Keep is enough: make a list, add the other person as a collaborator, and you both edit the same note. If you'd rather have the list made from the dinners you plan, that's what Renity is for. You can join the waitlist for iPhone and Android.",
+    cover: {
+      src: "/assets/feature_shopping.jpg",
+      alt: "Person grocery shopping with a list on their phone",
+      position: "50% 20%",
+    },
     sections: [
       {
         heading: "Share a list with Google Keep",
@@ -60,7 +67,7 @@ export const GUIDES: readonly Guide[] = [
           "Everyone in the household shares the list and sees what's checked off",
         ],
         image: {
-          src: "/assets/guides/renity-shopping-list.jpg",
+          src: "/assets/journal/renity-shopping-list.jpg",
           alt: "A shopping list in Renity, sorted by category, with two items checked off",
           width: 886,
           height: 1580,
@@ -103,14 +110,21 @@ export const GUIDES: readonly Guide[] = [
   },
 ];
 
-export function guidePath(slug: string): string {
-  return `/guides/${slug}`;
+export function articlePath(slug: string): string {
+  return `/journal/${slug}`;
 }
 
-export function getGuide(slug: string): Guide | undefined {
-  return GUIDES.find((guide) => guide.slug === slug);
+export function getArticle(slug: string): Article | undefined {
+  return ARTICLES.find((article) => article.slug === slug);
 }
 
-export function guidesForFeature(featureSlug: string): readonly Guide[] {
-  return GUIDES.filter((guide) => guide.feature === featureSlug);
+// Newest first.
+export function latestArticles(count: number): readonly Article[] {
+  return [...ARTICLES]
+    .sort((a, b) => b.published.localeCompare(a.published))
+    .slice(0, count);
+}
+
+export function articlesForFeature(featureSlug: string): readonly Article[] {
+  return ARTICLES.filter((article) => article.feature === featureSlug);
 }

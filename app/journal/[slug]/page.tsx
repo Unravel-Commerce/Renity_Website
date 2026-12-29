@@ -8,30 +8,30 @@ import JoinWaitlistButton from "../../../components/sections/JoinWaitlistButton"
 import Breadcrumb from "../../../components/ui/Breadcrumb";
 import SectionWrapper from "../../../components/ui/SectionWrapper";
 import { featurePath, getFeaturePage } from "../../../lib/features";
-import { GUIDES, getGuide, guidePath } from "../../../lib/guides";
+import { ARTICLES, getArticle, articlePath } from "../../../lib/journal";
 import { pageMetadata } from "../../../lib/seo";
 import { articleSchema, breadcrumbSchema } from "../../../lib/structured-data";
 
-interface GuidePageProps {
+interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Only the slugs in lib/guides.ts exist; anything else is a 404.
+// Only the slugs in lib/journal.ts exist; anything else is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return GUIDES.map(({ slug }) => ({ slug }));
+  return ARTICLES.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
-}: GuidePageProps): Promise<Metadata> {
-  const guide = getGuide((await params).slug);
-  if (!guide) return {};
+}: ArticlePageProps): Promise<Metadata> {
+  const article = getArticle((await params).slug);
+  if (!article) return {};
   return pageMetadata({
-    title: guide.metaTitle,
-    description: guide.metaDescription,
-    path: guidePath(guide.slug),
+    title: article.metaTitle,
+    description: article.metaDescription,
+    path: articlePath(article.slug),
   });
 }
 
@@ -45,40 +45,40 @@ const listClasses =
 const linkClasses =
   "font-medium text-renity-primary underline underline-offset-4 hover:brightness-75";
 
-export default async function GuideDetailPage({ params }: GuidePageProps) {
-  const guide = getGuide((await params).slug);
-  if (!guide) notFound();
+export default async function ArticlePage({ params }: ArticlePageProps) {
+  const article = getArticle((await params).slug);
+  if (!article) notFound();
 
-  const path = guidePath(guide.slug);
-  const feature = getFeaturePage(guide.feature);
+  const path = articlePath(article.slug);
+  const feature = getFeaturePage(article.feature);
   const trail = [
     { name: "Home", path: "/" },
-    { name: "Guides", path: "/guides" },
-    { name: guide.heading, path },
+    { name: "Journal", path: "/journal" },
+    { name: article.heading, path },
   ];
 
   return (
     <>
-      <JsonLd data={[breadcrumbSchema(trail), articleSchema(guide, path)]} />
+      <JsonLd data={[breadcrumbSchema(trail), articleSchema(article, path)]} />
 
       <SectionWrapper background="white">
         <article className="mx-auto max-w-3xl px-4 sm:px-0">
           <Breadcrumb items={trail} />
           <h1 className="text-3xl font-bold leading-tight tracking-tight text-renity-text sm:text-4xl lg:text-5xl">
-            {guide.heading}
+            {article.heading}
           </h1>
           <p className="mt-4 text-sm text-renity-text/70">
             Updated{" "}
-            <time dateTime={guide.updated}>
-              {dateFormat.format(new Date(guide.updated))}
+            <time dateTime={article.updated}>
+              {dateFormat.format(new Date(article.updated))}
             </time>
           </p>
 
           <p className="mt-8 rounded-2xl bg-renity-bg-light px-6 py-5 text-lg leading-relaxed text-renity-text">
-            {guide.answer}
+            {article.answer}
           </p>
 
-          {guide.sections.map((section) => (
+          {article.sections.map((section) => (
             <section key={section.heading} className="mt-12">
               <h2 className="text-xl font-bold text-renity-text sm:text-2xl">
                 {section.heading}
@@ -127,7 +127,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
           <section className="mt-14 border-t border-renity-border pt-6 text-sm text-renity-text/70">
             <h2 className="font-semibold text-renity-text">Sources</h2>
             <ul className="mt-2 space-y-1">
-              {guide.sources.map((source) => (
+              {article.sources.map((source) => (
                 <li key={source.href}>
                   <a href={source.href} className="underline underline-offset-4 hover:text-renity-primary">
                     {source.label}

@@ -87,7 +87,7 @@ const FEATURES = [
     href: "/features/shared-shopping-list",
     description:
       "Generate shopping lists from your meal plan instantly. Combine items, convert measurements, categorize by aisle, and assign lists to household members.",
-    imageSrc: "/assets/feature_shop.png",
+    imageSrc: "/assets/feature_shopping.jpg",
     imageAlt: "Person grocery shopping with a list on their phone",
   },
   {

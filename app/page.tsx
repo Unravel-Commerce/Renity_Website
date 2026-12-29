@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "../components/sections/Hero";
 import Features from "../components/sections/Features";
 import FAQ from "../components/sections/FAQ";
+import Journal from "../components/sections/Journal";
 import DownloadCTA from "../components/sections/DownloadCTA";
 import JsonLd from "../components/seo/JsonLd";
 import {
@@ -25,6 +26,7 @@ export default function Home() {
       <Hero />
       <Features />
       <FAQ />
+      <Journal />
       <DownloadCTA />
     </>
   );

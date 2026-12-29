@@ -151,7 +151,8 @@ export const FEATURE_PAGES: readonly FeaturePage[] = [
     heading: "A shared shopping list made from your meal plan",
     intro:
       "Stop writing the same grocery list every week. Renity builds it from the meals you've planned and shares it with your household, so whoever is at the store knows exactly what to buy.",
-    imageSrc: "/assets/feature_shop.png",
+    imageSrc: "/assets/feature_shopping.jpg",
+    imagePosition: "50% 20%",
     imageAlt: "Person grocery shopping with a list on their phone",
     sections: [
       {
@@ -193,7 +194,7 @@ export const FEATURE_PAGES: readonly FeaturePage[] = [
       },
     ],
     related: ["shared-meal-planner", "voice", "recipe-organizer"],
-    updated: "2026-12-28",
+    updated: "2026-12-29",
   },
   {
     slug: "cook-mode",

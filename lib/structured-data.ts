@@ -1,6 +1,6 @@
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, ORG, absoluteUrl } from "./seo";
 import { type FaqItem } from "./faq";
-import { type Guide } from "./guides";
+import { type Article } from "./journal";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -81,18 +81,18 @@ export function breadcrumbSchema(
 }
 
 export function articleSchema(
-  guide: Guide,
+  article: Article,
   path: string
 ): Record<string, unknown> {
-  const image = guide.sections.find((section) => section.image)?.image;
+  const image = article.sections.find((section) => section.image)?.image;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: guide.heading,
-    description: guide.metaDescription,
+    headline: article.heading,
+    description: article.metaDescription,
     mainEntityOfPage: absoluteUrl(path),
-    datePublished: guide.published,
-    dateModified: guide.updated,
+    datePublished: article.published,
+    dateModified: article.updated,
     inLanguage: "en",
     ...(image && { image: absoluteUrl(image.src) }),
     author: { "@id": ORG_ID },

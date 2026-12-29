@@ -167,7 +167,7 @@ export const ARTICLES: readonly Article[] = [
       },
       {
         heading: "Let the kids take part",
-        body: "Dinner doesn't have to be one person's job. Start small:",
+        body: "Small jobs agreed in advance are easier than asking for help at the last minute:",
         points: [
           "Let each child choose one dinner, from two or three you're happy to make",
           "Give younger kids the same job every time, such as washing the vegetables",

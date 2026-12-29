@@ -260,7 +260,7 @@ export const FEATURE_PAGES: readonly FeaturePage[] = [
     sections: [
       {
         heading: "Dinner ideas from what you have at home",
-        body: "Tell Renity what's in the fridge, such as “I have salmon and rice, give me dinner ideas”, and it suggests a few recipes. You can add wishes too, like something quick or a meal for two. Pick the one you like and save it.",
+        body: "Tell Renity what's in the fridge, such as “I have salmon and rice, give me dinner ideas”, and it suggests a few recipes you can make with it. Pick the one you like and save it.",
       },
       {
         heading: "Update your shopping list by talking",
@@ -293,7 +293,7 @@ export const FEATURE_PAGES: readonly FeaturePage[] = [
       },
     ],
     related: ["shared-shopping-list", "recipe-organizer", "cook-mode"],
-    updated: "2026-12-28",
+    updated: "2026-12-29",
   },
 ];
 

@@ -66,7 +66,7 @@ export const ARTICLES: readonly Article[] = [
         heading: "Or decide once, for the whole week",
         body: "The tiring part is getting the same question every day, often alone. Renity is a meal planner that the whole household shares, made for both iPhone and Android. Join the waitlist, and we'll let you know when you can download it.",
         points: [
-          "Say what you have at home and what you'd like, such as “something quick”, and Renity suggests a few recipes",
+          "Say what you have in the fridge, and Renity suggests a few dinners you can make with it",
           "Put the dinners you choose in a week plan that everyone sees and can change",
           "Choose who's cooking, and they get a notification",
           "The shopping list is made from the dinners in the plan",

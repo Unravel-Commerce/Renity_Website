@@ -56,7 +56,8 @@ const sections = [
               Account and profile, recipes and other content you add, household
               and sharing data, subscription/usage info, push token if you enable
               notifications, URLs you give us for import, and short voice clips
-              if you use voice features (processed and discarded, never stored).
+              if you use voice features (we don&rsquo;t store them; Google may keep
+              data for up to 55 days to detect abuse).
             </td>
           </tr>
           <tr>
@@ -211,7 +212,8 @@ const sections = [
           </li>
           <li>
             <strong>Google</strong> (<strong>Gemini</strong>) — voice audio, and
-            the recipe or shopping list you are changing by voice (see{" "}
+            the recipe or shopping list you are changing by voice, with product
+            names from your household&rsquo;s earlier lists (see{" "}
             <strong>Voice features &amp; microphone</strong> below).
           </li>
         </ul>
@@ -261,14 +263,16 @@ const sections = [
             encrypted connection to our backend (<strong>Supabase</strong>),
             which passes it to <strong>Google</strong> (<strong>Gemini</strong>)
             to transcribe and interpret it. Google acts as our data processor
-            and does <strong>not</strong> use your audio to train AI models.
+            and does <strong>not</strong> use your audio to improve its products.
+            For shopping lists, we also send your current list and product names
+            from your household&rsquo;s earlier lists.
           </li>
           <li>
-            <strong>Retention</strong> — <strong>none</strong>. We don&rsquo;t
-            store voice recordings or transcripts anywhere — no database, no
-            file storage, no server logs. Audio is processed in memory and
-            discarded, and the temporary file on your phone is deleted as soon
-            as it&rsquo;s sent. Only the <strong>result</strong> of your command
+            <strong>Retention</strong> — we don&rsquo;t store voice recordings
+            or transcripts, and the file on your phone is deleted as soon as
+            it&rsquo;s sent. <strong>Google</strong> may keep the data for up to{" "}
+            <strong>55 days</strong>, only to detect abuse, and may review
+            flagged content. Only the <strong>result</strong> of your command
             (e.g. the items added to your shopping list) is saved, like anything
             else you enter in the App.
           </li>
@@ -474,7 +478,7 @@ export default function PrivacyPage() {
       <div className="flex-1 bg-renity-bg-light">
         <LegalPageLayout
           title="Privacy Policy"
-          lastUpdated="29 December 2026"
+          lastUpdated="30 December 2026"
           intro={
             <>
               Provided by <strong>Unravel AS</strong>. This policy describes how

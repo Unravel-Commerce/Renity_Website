@@ -44,7 +44,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "Can I control Renity with my voice?",
     answer:
-      "Yes. Tap the microphone and just say what you want — add or edit recipes, put items on your shopping list, or get meal suggestions based on what's in your fridge — and Renity carries it out automatically. Voice is optional: everything can also be done manually, recording only happens while you're actively using it, and voice clips are never stored.",
+      "Yes. Tap the microphone and just say what you want — add or edit recipes, put items on your shopping list, or get meal suggestions based on what's in your fridge — and Renity carries it out automatically. Voice is optional: everything can also be done manually, recording only happens while you're actively using it, and we never store your voice clips. Google, which processes them, may keep data for up to 55 days to detect abuse.",
   },
   {
     question: "How is my data handled?",

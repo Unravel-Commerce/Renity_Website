@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 29 December 2026
+**Last updated:** 30 December 2026
 
 **Who is responsible:** **Unravel AS** · Moss, Norway · Org.nr. **934 054 423**  
 **Contact:** renity@unravelcommerce.com
@@ -17,7 +17,7 @@ We follow the **GDPR** and **Norwegian privacy law** (personopplysningsloven). I
 
 | Topic | Summary |
 |--------|---------|
-| **What we collect** | Account and profile, recipes and other content you add, household and sharing data, subscription/usage info, push token if you enable notifications, URLs you give us for import, and short voice clips if you use voice features (processed and discarded, never stored). |
+| **What we collect** | Account and profile, recipes and other content you add, household and sharing data, subscription/usage info, push token if you enable notifications, URLs you give us for import, and short voice clips if you use voice features (we don’t store them; Google may keep data for up to 55 days to detect abuse). |
 | **Why** | To run the App, subscriptions, service emails, optional push notifications, and security. |
 | **Legal bases** | Contract, legitimate interests (e.g. security), consent where needed (e.g. AI features, notifications). |
 | **Sharing** | We use providers for hosting, AI, email, subscriptions, and app stores. We do not sell your data. |
@@ -74,7 +74,7 @@ We use **contract**, **legitimate interests** (especially security), and **conse
 Some features use AI services from other companies. The App asks for your **permission** before it sends them anything:
 
 - **Anthropic** (**Claude**) — recipe text, web pages and photos you import, and the recipes and list items used to make cook mode steps and shopping lists.
-- **Google** (**Gemini**) — voice audio, and the recipe or shopping list you are changing by voice (see **Voice features and microphone use** below).
+- **Google** (**Gemini**) — voice audio, and the recipe or shopping list you are changing by voice, with product names from your household’s earlier lists (see **Voice features and microphone use** below).
 
 You can say no and still add recipes and lists by hand. You can change your answer at any time in the App under **Settings → AI Features**.
 
@@ -92,9 +92,9 @@ Some parts of the App let you speak instead of type — for example, telling you
 
 **Why:** solely to carry out your spoken request, e.g. updating your shopping list.
 
-**Who processes it:** the clip is sent over an encrypted connection to our backend (**Supabase**), which passes it to **Google** (**Gemini**) to transcribe and interpret it. Google acts as our data processor and does **not** use your audio to train AI models.
+**Who processes it:** the clip is sent over an encrypted connection to our backend (**Supabase**), which passes it to **Google** (**Gemini**) to transcribe and interpret it. Google acts as our data processor and does **not** use your audio to improve its products. For shopping lists, we also send your current list and product names from your household’s earlier lists.
 
-**Retention:** **none**. We don’t store voice recordings or transcripts anywhere—no database, no file storage, no server logs. Audio is processed in memory and discarded, and the temporary file on your phone is deleted as soon as it’s sent. Only the **result** of your command (e.g. the items added to your shopping list) is saved, like anything else you enter in the App.
+**Retention:** we don’t store voice recordings or transcripts, and the file on your phone is deleted as soon as it’s sent. **Google** may keep the data for up to **55 days**, only to detect abuse, and may review flagged content. Only the **result** of your command (e.g. the items added to your shopping list) is saved, like anything else you enter in the App.
 
 **Your choice:** voice is entirely optional. Everything can be done manually without it, and you can decline or revoke microphone permission at any time in your device settings.
 
